@@ -1,0 +1,45 @@
+# Runs all checks of site/tests on GitHub, for every branch but main: a change is brought into
+# main once they have passed there. By hand it can be started under Actions, "Run workflow".
+name: Checks
+
+on:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+  workflow_call:   # by release.yml
+
+# It only reads the files. Nothing is written back, and nothing secret is used.
+permissions:
+  contents: read
+
+# A newer push to the same branch takes the place of the one that is still being checked.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: ${{ matrix.topic }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The topics of site/tests/run.ps1, each on a computer of its own.
+        topic:
+          - Hours and By week
+          - Schedule and scheduled work
+          - Desk and tasks
+          - Calendars and holidays
+          - Forms, mouse and keyboard
+          - Themes in all widths
+          - Public page and past days
+          - Server and several windows
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The PowerShell 5.1 that is part of Windows, which is what the site runs with.
+      - name: Run the checks
+        shell: powershell
+        run: .\site\tests\run.ps1 -Topic '${{ matrix.topic }}'

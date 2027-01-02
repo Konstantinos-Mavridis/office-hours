@@ -1,0 +1,59 @@
+# The large random test of the hours: 252000 random weeks, and 9000 months that are planned ahead, see
+# site/tests/random-checks.js. It is part of a release. By hand it can be started under Actions, "Run
+# workflow", or by pushing a branch whose name begins with "random/".
+name: Random weeks
+
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      weeks:
+        description: Weeks for each of the 24 parts. A month counts as four
+        default: '12000'
+      seed:
+        description: 'To repeat an earlier run: the seed that it names, without its last two digits. Empty for new weeks'
+        default: ''
+  push:
+    branches: ['random/**']
+
+permissions:
+  contents: read
+
+# A newer push to the same branch takes the place of the one that is still running.
+concurrency:
+  group: random-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  random:
+    name: ${{ matrix.kind }}
+    runs-on: windows-latest
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        # The kinds of weeks in site/tests/random-checks.js, each on a computer of its own, with three seeds.
+        kind:
+          - Ordinary days
+          - Evenings with many answers
+          - Entries that share time
+          - Focus times beside entries
+          - Hours typed again and again
+          - Moved and changed afterwards
+          - Working hours changed later
+          - Months planned ahead
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # What was typed in comes in as text and not as a part of the command. Without a seed it is the number
+      # of the run, which no other run has, and which stays the same if it is repeated.
+      - name: Live through random weeks
+        shell: powershell
+        env:
+          WEEKS: ${{ inputs.weeks || '12000' }}
+          SEED: ${{ inputs.seed }}
+          RUN: ${{ github.run_id }}
+        run: |
+          $seed = if ($env:SEED) { [int]::Parse($env:SEED, 'None') } else { 1 + [int]([long]$env:RUN % 19999999) }
+          .\site\tests\run.ps1 -Random ([int]::Parse($env:WEEKS, 'None')) -Seed $seed -Topic '${{ matrix.kind }}'

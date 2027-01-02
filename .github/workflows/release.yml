@@ -1,0 +1,58 @@
+# A release: push a tag such as v1.2, with its notes in docs/releases/v1.2.md. First all checks and the large
+# random test run on exactly that version, and only if both have passed is it published under Releases.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  # All that it needs to run, for the ZIP of the release: no checks, and nothing for GitHub. The checks start a copy
+  # that has only this, see site/tests/server-checks.ps1.
+  PACKAGE: start.bat correct-past-days.bat LICENSE .gitignore scripts site/src docs/README.md docs/logo/logo.svg docs/logo/logo-dark.svg
+
+jobs:
+  # At once, and not after a quarter of an hour: without its notes nothing can be published.
+  notes:
+    name: The notes are there
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Look for the notes of this version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [ ! -s "docs/releases/$TAG.md" ]; then echo "::error::docs/releases/$TAG.md is missing, so $TAG cannot be published."; exit 1; fi
+  checks:
+    needs: notes
+    uses: ./.github/workflows/checks.yml
+  random:
+    needs: notes
+    uses: ./.github/workflows/random.yml
+  release:
+    name: Publish
+    needs: [checks, random]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Publish the version with its files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          now=$(gh api "repos/$GITHUB_REPOSITORY/commits/tags/$TAG" --jq .sha)
+          if [ "$now" != "$GITHUB_SHA" ]; then echo "::error::$TAG was moved while it was being checked, so nothing is published."; exit 1; fi
+          name="office-hours-${TAG#v}"
+          git archive --format=zip --prefix="$name/" --output="$name.zip" HEAD -- $PACKAGE
+          gh release create "$TAG" "$name.zip" --repo "$GITHUB_REPOSITORY" --verify-tag --title "office hours $TAG" --notes-file "docs/releases/$TAG.md"

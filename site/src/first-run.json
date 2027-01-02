@@ -1,0 +1,36 @@
+{
+  "me": {
+    "name": "Your name",
+    "role": "Your role",
+    "contact": "Teams for anything urgent, a question on this page for everything else",
+    "bookingUrl": "",
+    "timezone": "Europe/Athens"
+  },
+  "override": null,
+  "week": [
+    { "day": "1", "from": "09:00", "to": "17:00", "kind": "free", "label": "" },
+    { "day": "2", "from": "09:00", "to": "17:00", "kind": "free", "label": "" },
+    { "day": "3", "from": "09:00", "to": "17:00", "kind": "free", "label": "" },
+    { "day": "4", "from": "09:00", "to": "17:00", "kind": "free", "label": "" },
+    { "day": "5", "from": "09:00", "to": "17:00", "kind": "free", "label": "" },
+    { "day": "1", "from": "13:00", "to": "13:30", "kind": "lunch", "label": "" },
+    { "day": "2", "from": "13:00", "to": "13:30", "kind": "lunch", "label": "" },
+    { "day": "3", "from": "13:00", "to": "13:30", "kind": "lunch", "label": "" },
+    { "day": "4", "from": "13:00", "to": "13:30", "kind": "lunch", "label": "" },
+    { "day": "5", "from": "13:00", "to": "13:30", "kind": "lunch", "label": "" }
+  ],
+  "daysOff": [],
+  "work": [
+    { "column": "now", "title": "Example: what you are on this week", "detail": "One line on what done looks like" },
+    { "column": "next", "title": "Example: what comes after that", "detail": "" },
+    { "column": "blocked", "title": "Example: something that is stuck", "detail": "What would unblock it, and who can help" }
+  ],
+  "waiting": [
+    { "side": "mine", "who": "Example colleague", "what": "Something you need from them" },
+    { "side": "theirs", "who": "Example colleague", "what": "Something they need from you" }
+  ],
+  "tips": [
+    { "text": "Example: bring me design questions early, before the ticket is written." },
+    { "text": "Example: if it blocks someone today, call me." }
+  ]
+}

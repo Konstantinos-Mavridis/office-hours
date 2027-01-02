@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    { "id": "xmf55d", "text": "Write the event contract for parcel tracking", "due": "2026-12-27", "done": "" },
+    { "id": "wwuuz0", "text": "Compare two cache strategies", "due": "2026-12-27", "done": "" },
+    { "id": "bpxvq6", "text": "Reply to audit about access logs", "due": "2026-12-26", "done": "" },
+    { "id": "u5m0i7", "text": "Prepare the steering slides", "due": "2026-12-28", "done": "" },
+    { "id": "be8h3u", "text": "Read the new packing guideline", "due": "2026-12-30", "done": "" },
+    { "id": "ehjnrz", "text": "Clean up old ADRs", "due": "", "done": "" },
+    { "id": "ves59x", "text": "Book travel", "due": "2026-12-27", "done": "2026-12-27" }
+  ],
+  "notes": {},
+  "work": [
+    { "column": "now", "title": "Prepare the yearly conversation", "detail": "", "updated": "2026-12-26" }
+  ],
+  "long": [
+    { "id": "l1", "text": "Learn Rust properly", "rhythm": "w3", "goal": 60, "since": "2026-12-01",
+      "log": ["2026-12-08", "2026-12-10", "2026-12-12", "2026-12-15", "2026-12-17", "2026-12-19", "2026-12-22", "2026-12-24"] }
+  ]
+}

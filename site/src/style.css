@@ -1,0 +1,972 @@
+/* One door sign, seen from both sides. Three rules, in every theme:
+     - the lighter the colour field, the more available the owner is. Free is green, focus
+       amber, busy dark red, away grey, and each has a word and a shape as well;
+     - white is public, grey is private (in the dark: the lighter ground is the public one);
+     - --site is the typeface of what the site says, --text of what a person wrote.
+   Each colour is given twice, for light and for dark. The browser takes the one that fits
+   color-scheme: the theme of the viewer's computer, unless they chose one at the foot.
+   A theme is only the names below with other values. They apply to whatever carries
+   data-look: the page, and each button that offers a theme. All typefaces come with Windows. */
+:root, [data-look="soft"] {
+  --ink: light-dark(#23263a, #eceefa); --soft: light-dark(#565b75, #aab0ca); --line: light-dark(#d7dbe8, #363b55); --edge: light-dark(#767c98, #848aa6);
+  --public: light-dark(#ffffff, #1e2133); --desk: light-dark(#eef0f8, #141624); --plate: light-dark(#ffffff, #252940);
+  --free: light-dark(#97e0bb, #74d3a4); --focus: light-dark(#ffc65c, #eab04a); --busy: light-dark(#8a2b52, #9a3a62); --away: light-dark(#e2e5f0, #2b2f46);
+  --on-free: #10291d; --on-free2: #1c4632; --on-focus: #2e2008; --on-focus2: #50390b; --on-busy2: #f9d6e4;
+  --free-band: light-dark(#dcf4e7, #20493a); --free-edge: light-dark(#3c9a6e, #74d3a4); --focus-edge: light-dark(#8a5a00, #eab04a); --busy-edge: light-dark(#8a2b52, #d06a92);
+  --late: light-dark(#a01f4d, #ffa3bf); --hot: light-dark(#b3224a, #c42f56); --ring: light-dark(#5a66d6, #a3adff); --act: light-dark(#3f4bb8, #b4bcff); --on-act: light-dark(#ffffff, #14162a);
+  --site: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --text: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --title: 600 1.25rem; --word: .88; --round: 10px; --card: 16px; --thin: 1px; --rule: 1px solid var(--line); --cardrule: 1px solid transparent;
+  --lift: 0 1px 2px rgb(20 22 42 / .1), 0 6px 20px rgb(20 22 42 / .08); --ground: none;
+}
+[data-look="graphite"] {
+  --ink: light-dark(#1d1e20, #ececee); --soft: light-dark(#56585d, #adafb5); --line: light-dark(#dadbde, #3a3c41); --edge: light-dark(#74767c, #85878e);
+  --public: light-dark(#ffffff, #232427); --desk: light-dark(#f1f2f3, #17181a); --plate: light-dark(#ffffff, #232427);
+  --free: light-dark(#9fd9bd, #74c79f); --focus: light-dark(#f2c14e, #dba83c); --busy: light-dark(#6b1f36, #86314c); --away: light-dark(#e1e3e6, #303236);
+  --on-free: #13231b; --on-free2: #234236; --on-focus: #271c04; --on-focus2: #46340a; --on-busy2: #f2d6dd;
+  --free-band: light-dark(#dcefe6, #264638); --free-edge: light-dark(#45876a, #74c79f); --focus-edge: light-dark(#7a5300, #dba83c); --busy-edge: light-dark(#6b1f36, #c7617f);
+  --late: light-dark(#8c1c3c, #ffa6b8); --hot: light-dark(#a01d40, #b92c50); --ring: light-dark(#5c6068, #b9bcc4); --act: light-dark(#2d2f33, #e4e4e7); --on-act: light-dark(#ffffff, #1a1b1d);
+  --site: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --text: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --title: 600 1.0625rem; --word: .8; --round: 6px; --card: 8px; --thin: 1px; --rule: 1px solid var(--edge); --cardrule: 1px solid transparent;
+  --lift: 0 0 0 1px var(--line); --ground: none;
+}
+[data-look="paper"] {
+  --ink: light-dark(#211c17, #efe8dc); --soft: light-dark(#5c5348, #b5aa9a); --line: light-dark(#d6cebf, #40382e); --edge: light-dark(#7d7263, #8e8371);
+  --public: light-dark(#fffefb, #211d18); --desk: light-dark(#efeae0, #151210); --plate: light-dark(#fffefb, #211d18);
+  --free: light-dark(#b1d6a8, #94c28a); --focus: light-dark(#e8b95a, #d8a648); --busy: light-dark(#702525, #863434); --away: light-dark(#e4ddd0, #2e2922);
+  --on-free: #1a2415; --on-free2: #2c4024; --on-focus: #2a1e08; --on-focus2: #47330e; --on-busy2: #f3d9d3;
+  --free-band: light-dark(#e2eedc, #2f4529); --free-edge: light-dark(#56874c, #94c28a); --focus-edge: light-dark(#7d5208, #d8a648); --busy-edge: light-dark(#702525, #c26a6a);
+  --late: light-dark(#8a1f1f, #f5a79a); --hot: light-dark(#a02323, #b53a33); --ring: light-dark(#7a6648, #cdbb97); --act: var(--ink); --on-act: var(--public);
+  --site: "Sitka Heading", Cambria, Georgia, serif;
+  --text: "Sitka Text", Cambria, Georgia, serif;
+  --title: 700 1.375rem; --word: .86; --round: 0px; --card: 0px; --thin: 1px; --rule: 5px double var(--ink); --cardrule: var(--rule);
+  --lift: none; --ground: none;
+}
+[data-look="clay"] {
+  --ink: light-dark(#38231a, #f5e9df); --soft: light-dark(#6d5446, #c2ab9b); --line: light-dark(#e2d1c3, #4a372c); --edge: light-dark(#8b6f5f, #977b6a);
+  --public: light-dark(#fffaf5, #2a1e17); --desk: light-dark(#f5ebe1, #1a120d); --plate: light-dark(#fffaf5, #2a1e17);
+  --free: light-dark(#a9d8ae, #8bcb95); --focus: light-dark(#f0b95c, #dfa548); --busy: light-dark(#6d1b33, #883047); --away: light-dark(#eadccf, #3b2b21);
+  --on-free: #16281a; --on-free2: #29472f; --on-focus: #2e1c05; --on-focus2: #503411; --on-busy2: #f6d8dc;
+  --free-band: light-dark(#dfefdc, #2e4a32); --free-edge: light-dark(#4c8a56, #8bcb95); --focus-edge: light-dark(#83500a, #dfa548); --busy-edge: light-dark(#6d1b33, #cc6a80);
+  --late: light-dark(#951f38, #ffa9a9); --hot: light-dark(#a8233f, #bb3350); --ring: light-dark(#a8552f, #e79a72); --act: light-dark(#7d4024, #eab08e); --on-act: light-dark(#fffaf5, #2a170d);
+  --site: "Palatino Linotype", Palatino, Georgia, serif;
+  --text: "Segoe UI", system-ui, sans-serif;
+  --title: 700 1.3125rem; --word: .84; --round: 12px; --card: 18px; --thin: 1px; --rule: 2px solid color-mix(in srgb, var(--act) 45%, var(--line)); --cardrule: 2px solid transparent;
+  --lift: 0 1px 2px rgb(90 50 20 / .12), 0 8px 22px rgb(90 50 20 / .08); --ground: none;
+}
+[data-look="aegean"] {
+  --ink: light-dark(#0d2b45, #e6f2fb); --soft: light-dark(#435d76, #a6c0d4); --line: light-dark(#c9dbe8, #27465e); --edge: light-dark(#5f8099, #6f93ae);
+  --public: light-dark(#ffffff, #12293b); --desk: light-dark(#e9f2f8, #0a1a27); --plate: light-dark(#ffffff, #163147);
+  --free: light-dark(#8adbc0, #6fd3b4); --focus: light-dark(#f7bd36, #f0b93a); --busy: light-dark(#7c1c3c, #8f2c50); --away: light-dark(#dbe7ef, #1f3d53);
+  --on-free: #08281f; --on-free2: #134336; --on-focus: #2b1f02; --on-focus2: #4b3805; --on-busy2: #f8d5df;
+  --free-band: light-dark(#d5f2e8, #17493f); --free-edge: light-dark(#2c8a6d, #6fd3b4); --focus-edge: light-dark(#7a5400, #f0b93a); --busy-edge: light-dark(#7c1c3c, #d56d92);
+  --late: light-dark(#98183f, #ffadc2); --hot: light-dark(#ad1d46, #c02c56); --ring: light-dark(#0a78bb, #6cc4ff); --act: light-dark(#0a609c, #8fd0ff); --on-act: light-dark(#ffffff, #08202f);
+  --site: Candara, "Gill Sans", "Segoe UI", sans-serif;
+  --text: "Segoe UI", system-ui, sans-serif;
+  --title: 700 1.4375rem; --word: .94; --round: 8px; --card: 4px; --thin: 1px; --rule: 3px solid var(--act); --cardrule: var(--rule);
+  --lift: 0 0 0 1px var(--line); --ground: linear-gradient(color-mix(in srgb, var(--act) 9%, transparent), transparent 26rem);
+}
+[data-look="dusk"] {
+  --ink: light-dark(#2a1f45, #f0eafd); --soft: light-dark(#5a4f7a, #bab0d8); --line: light-dark(#ddd5ee, #413660); --edge: light-dark(#7d709f, #8d80b3);
+  --public: light-dark(#fffeff, #251d3b); --desk: light-dark(#f2eefb, #171127); --plate: light-dark(#ffffff, #2c2347);
+  --free: light-dark(#9be0c4, #7fd8b4); --focus: light-dark(#ffc76b, #f0b552); --busy: light-dark(#7d1f4e, #97305f); --away: light-dark(#e6dff3, #362c54);
+  --on-free: #10291f; --on-free2: #1f4737; --on-focus: #2f2008; --on-focus2: #52390e; --on-busy2: #fad7e6;
+  --free-band: light-dark(#dcf3ea, #234b42); --free-edge: light-dark(#3a9472, #7fd8b4); --focus-edge: light-dark(#8a5800, #f0b552); --busy-edge: light-dark(#7d1f4e, #d870a0);
+  --late: light-dark(#a01b55, #ffa9cb); --hot: light-dark(#b41f58, #c62c66); --ring: light-dark(#7a4fd0, #bfa2ff); --act: light-dark(#6238b0, #cbb2ff); --on-act: light-dark(#ffffff, #221341);
+  --site: Corbel, "Segoe UI", sans-serif;
+  --text: "Segoe UI", system-ui, sans-serif;
+  --title: 700 1.375rem; --word: .94; --round: 99px; --card: 22px; --thin: 1px; --rule: 1px solid var(--line); --cardrule: 1px solid transparent;
+  --lift: 0 2px 4px rgb(60 30 110 / .08), 0 10px 32px rgb(60 30 110 / .12);
+  --ground: radial-gradient(56rem 30rem at 100% 0, light-dark(rgb(255 150 110 / .16), rgb(255 130 110 / .13)), transparent), radial-gradient(48rem 34rem at 0 0, light-dark(rgb(120 70 220 / .13), rgb(130 90 255 / .16)), transparent);
+}
+[data-look="blueprint"] {
+  --ink: light-dark(#0f2e5e, #eaf2ff); --soft: light-dark(#44608a, #b0c8ea); --line: light-dark(#c3d3ea, #2f5890); --edge: light-dark(#5676a8, #7c9fd1);
+  --public: light-dark(#fbfdff, #12376b); --desk: light-dark(#e6eef9, #0b2850); --plate: light-dark(#fbfdff, #12376b);
+  --free: light-dark(#86dccb, #78d8c4); --focus: light-dark(#f5c04a, #eeb645); --busy: light-dark(#7b1d44, #96305c); --away: light-dark(#d9e5f5, #1d477f);
+  --on-free: #0a2a33; --on-free2: #12434f; --on-focus: #2b2105; --on-focus2: #4a390a; --on-busy2: #f7d3e2;
+  --free-band: light-dark(#d4f0ea, #17566a); --free-edge: light-dark(#2b8f7c, #78d8c4); --focus-edge: light-dark(#7a5200, #eeb645); --busy-edge: light-dark(#7b1d44, #e08bb0);
+  --late: light-dark(#8c1a45, #ffb0c8); --hot: light-dark(#a81c48, #c9305f); --ring: light-dark(#2a62b8, #a9c8ff); --act: light-dark(#17468c, #d6e6ff); --on-act: light-dark(#ffffff, #0b2850);
+  --site: Consolas, "Cascadia Mono", monospace;
+  --text: "Segoe UI", system-ui, sans-serif;
+  --title: 700 1.1875rem; --word: .88; --round: 0px; --card: 0px; --thin: 1px; --rule: 1px solid var(--act); --cardrule: var(--rule);
+  --lift: 0 0 0 1px var(--edge); --grid: color-mix(in srgb, var(--line) 38%, transparent);
+  --ground: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem;
+}
+[data-look="console"] {
+  --ink: light-dark(#16261b, #d3f5da); --soft: light-dark(#425648, #93b89c); --line: light-dark(#c6d3c6, #25392b); --edge: light-dark(#647b6a, #5f8a6b);
+  --public: light-dark(#fbfdf8, #101a13); --desk: light-dark(#edf2e9, #080d09); --plate: light-dark(#fbfdf8, #101a13);
+  --free: light-dark(#86dba4, #5fd98a); --focus: light-dark(#f2c23e, #e8b030); --busy: light-dark(#731c34, #8c2a47); --away: light-dark(#dde5da, #1c2b20);
+  --on-free: #0a2413; --on-free2: #163c22; --on-focus: #281d02; --on-focus2: #463507; --on-busy2: #f5d6dd;
+  --free-band: light-dark(#d3f0dc, #153f25); --free-edge: light-dark(#2f8a50, #5fd98a); --focus-edge: light-dark(#775200, #e8b030); --busy-edge: light-dark(#731c34, #d4607f);
+  --late: light-dark(#8f1938, #ff9fb4); --hot: light-dark(#a41c40, #c22f52); --ring: light-dark(#2c7a44, #5fe089); --act: light-dark(#1d4429, #a9efb9); --on-act: light-dark(#f4fff4, #07130a);
+  --site: Consolas, "Cascadia Mono", monospace;
+  --text: Consolas, "Cascadia Mono", monospace;
+  --title: 700 1.125rem; --word: .88; --round: 0px; --card: 0px; --thin: 1px; --rule: 1px dashed var(--edge); --cardrule: var(--rule);
+  --lift: 0 0 0 1px var(--line); --ground: repeating-linear-gradient(color-mix(in srgb, var(--line) 20%, transparent) 0 1.5rem, transparent 1.5rem 3rem);
+}
+[data-look="poster"] {
+  --ink: light-dark(#111111, #fff6d6); --soft: light-dark(#4a4636, #c9bf98); --line: light-dark(#d8cfae, #4b452c); --edge: light-dark(#6f6848, #a1966a);
+  --public: light-dark(#fffdf4, #232116); --desk: light-dark(#fdeeb8, #14130b); --plate: light-dark(#ffffff, #232116);
+  --free: light-dark(#7fe0b5, #62d6a4); --focus: light-dark(#ffb52e, #f7ab20); --busy: light-dark(#7a1038, #91204c); --away: light-dark(#eadfb6, #35311d);
+  --on-free: #06281a; --on-free2: #0f4630; --on-focus: #2a1a00; --on-focus2: #4a2f00; --on-busy2: #ffdbe6;
+  --free-band: light-dark(#cdf3df, #1b4c38); --free-edge: light-dark(#1f8a5f, #62d6a4); --focus-edge: light-dark(#7a4a00, #f7ab20); --busy-edge: light-dark(#7a1038, #dd6b95);
+  --late: light-dark(#990f45, #ffa6c3); --hot: light-dark(#ad1148, #c42a5e); --ring: light-dark(#1f3bd6, #9db0ff); --act: light-dark(#1f3bd6, #9db0ff); --on-act: light-dark(#ffffff, #0e1330);
+  --site: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  --text: "Segoe UI", system-ui, sans-serif;
+  --title: 400 1.5rem; --word: .98; --round: 0px; --card: 0px; --thin: 2px; --rule: 6px solid var(--ink); --cardrule: var(--rule);
+  --lift: 0 0 0 2px var(--ink), 7px 7px 0 2px var(--act); --ground: none;
+}
+/* Every text here has at least the contrast 7:1, the strictest level of WCAG. */
+[data-look="clear"] {
+  --ink: light-dark(#000000, #ffffff); --soft: light-dark(#2e2e2e, #dadada); --line: light-dark(#8c8c8c, #6e6e6e); --edge: light-dark(#000000, #ffffff);
+  --public: light-dark(#ffffff, #161616); --desk: light-dark(#ebebeb, #000000); --plate: light-dark(#ffffff, #161616);
+  --free: light-dark(#8fe3c2, #7fe0bb); --focus: light-dark(#ffc233, #ffc233); --busy: light-dark(#5c0f26, #7a1733); --away: light-dark(#dcdcdc, #2e2e2e);
+  --on-free: #000; --on-free2: #0c2119; --on-focus: #000; --on-focus2: #2a1c00; --on-busy2: #ffe6ec;
+  --free-band: light-dark(#d2f3e6, #12503c); --free-edge: light-dark(#1c6b51, #7fe0bb); --focus-edge: light-dark(#5c3900, #ffc233); --busy-edge: light-dark(#5c0f26, #ff8fab);
+  --late: light-dark(#8a0022, #ffb3c3); --hot: light-dark(#8f001e, #9b0024); --ring: var(--ink); --act: var(--ink); --on-act: var(--public);
+  --site: "Segoe UI", system-ui, sans-serif;
+  --text: "Segoe UI", system-ui, sans-serif;
+  --title: 700 1.3125rem; --word: .8; --round: 4px; --card: 4px; --thin: 2px; --rule: 4px solid var(--ink); --cardrule: var(--rule);
+  --lift: none; --ground: none;
+}
+/* The ground of days without work in the schedule: a holiday, leave, and a free day such as the
+   weekend. None of them has a colour of the four states. */
+:root, [data-look] {
+  --holiday: color-mix(in srgb, var(--edge) 24%, var(--desk)); --freeday: color-mix(in srgb, var(--edge) 9%, var(--desk));
+  --violet: light-dark(#6b3fa0, #c3a2ee); --leave: color-mix(in srgb, var(--violet) 13%, var(--desk));
+}
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+/* Wider letters: with less air between them the bar on top still fits on one line. */
+@media (min-width: 40.01rem) {
+  :root:is([data-look="blueprint"], [data-look="console"]) .stripin, :root:is([data-look="blueprint"], [data-look="console"]) .strip nav { column-gap: .625rem; }
+  :root:is([data-look="blueprint"], [data-look="console"]) .strip h1 { font-size: 1.375rem; }
+  :root:is([data-look="blueprint"], [data-look="console"]) .strip button { padding-inline: .5rem; }
+}
+.brief { display: none; }
+@media (max-width: 60rem) { .roomy { display: none; } .brief { display: inline; } }
+@media (min-width: 40.01rem) and (max-width: 60rem) {
+  :root:is([data-look="clay"], [data-look="poster"]) .stripin { column-gap: .625rem; }
+  :root:is([data-look="clay"], [data-look="poster"]) .strip h1 { font-size: 1.5rem; }
+  :root:is([data-look="clay"], [data-look="poster"]) .strip button { padding-inline: .5rem; }
+}
+/* Sitka, Candara and Corbel write old-style figures unless told otherwise, and times are easier to
+   read in these. Franklin Gothic is heavy as it is: made bolder still, its letters would run together. */
+:root:is([data-look="paper"], [data-look="aegean"], [data-look="dusk"]) *, :is([data-look="paper"], [data-look="aegean"], [data-look="dusk"]) { font-variant-numeric: lining-nums; }
+[data-look="poster"] { font-synthesis-weight: none; }
+.joined [data-key="monthback"], .joined [data-key="monthon"] { padding-bottom: .25rem; font: 600 1.375rem/1 "Segoe UI", system-ui, sans-serif; }   /* in some typefaces the arrows are tiny */
+/* The sky stands still behind the page, and the bar with Save lets the same piece of it through. */
+:root:is([data-look="aegean"], [data-look="dusk"]) :is(body, .commit) { background-image: var(--ground); background-attachment: fixed; }
+:root[data-look="dusk"] .strip h1, :root[data-look="dusk"] .until { font-weight: 400; }   /* the light Corbel has no others */
+
+@media print { :root[data-theme] { color-scheme: light; } :root[data-look] { font-size: 100%; --ground: none; } }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+ul { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+a { color: inherit; }
+body { color: var(--ink); background: var(--ground) var(--public); font: 1.0625rem/1.5 var(--text); overflow-wrap: anywhere; }
+.desk-face { background-color: var(--desk); font-size: .9375rem; line-height: 1.45; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+h2 { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; min-height: 2.75rem; padding-top: .4375rem; border-top: var(--rule); font: var(--title)/1.4 var(--site); }
+h2 .meta { font-family: var(--site); font-weight: 400; }
+h3 { font: 600 .9375rem/1.4 var(--site); }
+strong, .item { font-weight: 600; }
+.meta { color: var(--soft); font-size: .8125rem; line-height: 1.4; }
+.late { color: var(--late); font-weight: 600; }
+[role="alert"] { font-size: .9375rem; }
+[role="alert"]:empty { display: none; }
+.tag { flex: none; padding: 0 .375rem; font: 600 .8125rem/1.5 var(--site); border: var(--thin) solid currentColor; border-radius: min(var(--card), .375rem); white-space: nowrap; }
+.tag.hot { color: #fff; background: var(--hot); border-color: var(--hot); }
+.grow { flex: 1; min-width: 0; }
+summary { cursor: pointer; padding: .5rem 0; }
+
+/* ---------- controls ---------- */
+
+button, .button { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 .875rem; font: 600 .9375rem/1.3 var(--site); color: inherit; background: transparent; border: var(--thin) solid var(--edge); border-radius: var(--round); text-decoration: none; cursor: pointer; }
+button:hover, .button:hover { border-color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
+button:active { color: var(--on-act); background: var(--act); }
+button:disabled { opacity: .5; cursor: default; }
+button.solid { color: var(--on-act); background: var(--act); border-color: var(--act); }
+button.small { min-height: 1.75rem; padding: 0 .5rem; font-size: .8125rem; }
+button.text { padding-inline: 0; border-color: transparent; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+button[aria-pressed="true"] { color: var(--on-act); background: var(--act); border-color: var(--act); }
+.desk-face button { min-height: 2.25rem; }
+.desk-face button.small, .row button, .row select { min-height: 1.75rem; }
+input:not([type="checkbox"], [type="radio"]), textarea, select { width: 100%; min-height: 2.75rem; padding: calc(var(--pad) + max(0px, var(--low) * -2em - 2 * var(--nudge))) .625rem calc(var(--pad) + max(0px, var(--low) * 2em + 2 * var(--nudge))); --pad: .375rem; --low: var(--low-text, .065); --nudge: -.3px; font: inherit; color: var(--ink); background: var(--field); border: var(--thin) solid var(--edge); border-radius: var(--round); }
+/* Where something can be typed or ticked it is a hint lighter than the desk, in the light and in the
+   dark; a closed field is darker. */
+:root, [data-look] { --field: color-mix(in srgb, var(--plate) 60%, var(--desk)); }
+/* So that the text stands in the middle: --pad is the room above and below, --low what levelText()
+   in app.js found out about the font, and --nudge what the browser itself adds by rounding, as measured. */
+select { --nudge: .3px; }
+textarea { --low: 0; --nudge: 0px; display: block; border-radius: min(var(--round), .875rem); resize: vertical; }
+/* A longer text makes its field higher, up to half the window, so that it can be read as a whole. */
+@supports (field-sizing: content) { textarea { field-sizing: content; max-height: 50vh; } textarea[rows="2"] { min-height: calc(2lh + .875rem); } textarea[rows="4"] { min-height: calc(4lh + .875rem); } }
+/* A duration has two arrows in its field, one above the other for a mouse. A finger needs them side
+   by side. Their corners follow those of the field, also where it is round. */
+:root { --arrows: 1.375rem; }
+.stepped { position: relative; min-width: 0; }
+.stepped:has(> input[hidden]) { display: none; }
+.stepped > input:not([type="checkbox"], [type="radio"]) { display: block; padding-inline-end: calc(var(--arrows) + .375rem); }
+.arrows { position: absolute; inset-block: var(--thin); inset-inline-end: calc(var(--thin) + max(0px, min(var(--round), 1rem) - .75rem)); display: grid; grid-template-rows: 1fr 1fr; width: var(--arrows); overflow: hidden; color: var(--soft); border-start-end-radius: min(var(--round), 1rem); border-end-end-radius: min(var(--round), 1rem); }
+.arrows span { display: grid; place-items: center; min-height: 0; cursor: default; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.arrows .up { align-items: end; padding-bottom: 1px; }
+.arrows .down { align-items: start; padding-top: 1px; }
+.arrows .icon { width: .6875rem; height: .6875rem; stroke-width: 3; }
+.arrows span:hover { color: var(--ink); background: color-mix(in srgb, var(--act) 16%, transparent); }
+.arrows span:active { color: var(--on-act); background: var(--act); }
+@media (pointer: coarse) {
+  :root { --arrows: 5rem; }
+  .stepped.stepped > input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+  .arrows { grid-template: 1fr / 1fr 1fr; }
+  .arrows .down { order: -1; }
+  .arrows :is(.up, .down) { place-items: center; padding: 0; }
+  .arrows .icon { width: 1rem; height: 1rem; }
+}
+::placeholder { color: var(--soft); opacity: 1; }
+/* The browser would draw checkboxes white, or grey in the dark. Here they look like the text fields,
+   and ticked like a chosen button. A contrast theme of Windows gets the browser's own. */
+input[type="checkbox"] { flex: none; width: 1.125rem; height: 1.125rem; accent-color: var(--act); }
+@media not (forced-colors: active) {
+  input[type="checkbox"] { appearance: none; display: inline-grid; place-content: center; background: var(--field); border: max(1px, var(--thin)) solid var(--edge); border-radius: min(var(--round), .25rem); print-color-adjust: exact; }
+  input[type="checkbox"]::before { content: ""; width: .6875rem; height: .6875rem; background: var(--on-act); clip-path: polygon(13% 45%, 0 60%, 40% 96%, 100% 21%, 86% 7%, 39% 68%); visibility: hidden; }
+  input[type="checkbox"]:checked { background: var(--act); border-color: var(--act); }
+  input[type="checkbox"]:checked::before { visibility: visible; }
+  input[type="checkbox"]:not(:disabled):hover { border-color: var(--ink); }
+  input[type="checkbox"]:disabled { opacity: .5; }
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.joined { display: flex; }
+.joined button { margin-left: calc(-1 * var(--thin)); border-radius: 0; }
+.joined button:first-child, .choice label:first-of-type span { border-start-start-radius: min(var(--card), var(--round)); border-end-start-radius: min(var(--card), var(--round)); }
+.joined button:last-child, .choice label:last-of-type span { border-start-end-radius: min(var(--card), var(--round)); border-end-end-radius: min(var(--card), var(--round)); }
+.choice { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.choice label { position: relative; margin-left: calc(-1 * var(--thin)); }
+.choice label:first-of-type { margin-left: 0; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.choice span { display: grid; place-items: center; min-height: 2.75rem; padding: 0 .25rem; font: 600 .9375rem/1.2 var(--site); text-align: center; border: var(--thin) solid var(--edge); }
+.choice input:checked + span { color: var(--on-act); background: var(--act); border-color: var(--act); }
+.choice input:disabled + span { opacity: .45; }
+.choice input:focus-visible + span { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+/* ---------- the four states: a colour, a word and a shape each ---------- */
+
+.field { --bg: var(--away); --fg: var(--ink); --fg2: var(--soft); color: var(--fg); background: var(--bg); transition: background-color .3s, color .3s; }
+.field[data-kind="free"] { --bg: var(--free); --fg: var(--on-free); --fg2: var(--on-free2); }
+.field[data-kind="focus"] { --bg: var(--focus); --fg: var(--on-focus); --fg2: var(--on-focus2); }
+.field[data-kind="busy"] { --bg: var(--busy); --fg: #fff; --fg2: var(--on-busy2); }
+.field :focus-visible { outline-color: var(--fg); }
+.field .plate :focus-visible, .field .plate .choice input:focus-visible + span { outline-color: var(--ring); }
+/* A filled field is live. An outline means that the page has lost touch with its server. */
+.stale .field { --fg: var(--ink); --fg2: var(--soft); background: var(--public); box-shadow: inset 0 0 0 4px var(--bg); }
+.mark { flex: none; display: inline-block; width: 1em; height: 1em; background: currentColor; }
+.mark.free { border-radius: 50%; }
+.mark.focus { transform: rotate(45deg) scale(.74); }
+.mark.busy { clip-path: polygon(0 0, 100% 0, 100% 40%, 0 40%, 0 60%, 100% 60%, 100% 100%, 0 100%); }
+.mark.away { height: .3em; }
+
+/* ---------- a day, drawn ---------- */
+
+/* The hours stand below the chart, and the tip of the present time above it. */
+.day .track { margin-top: .875rem; }
+.day .hours { margin-top: .125rem; }
+.hours { position: relative; height: 1.375rem; color: var(--soft); font: 400 .8125rem/1.375rem var(--site); }
+.hours span { position: absolute; }
+.track { position: relative; height: 3.5rem; border-bottom: 1px solid var(--line); }
+.block { position: absolute; inset-block: 0; container-type: inline-size; overflow: hidden; border-left: 1px solid var(--public); border-bottom: 4px solid; font: 600 .8125rem/1.4 var(--site); white-space: nowrap; }
+.block span { display: block; width: fit-content; max-width: calc(100% - .4375rem); margin: .3125rem 0 .3125rem .4375rem; padding-inline-start: .1875rem; overflow: hidden; text-overflow: ellipsis; }
+.block i { font-style: normal; }
+/* A short stretch shows its word alone, and a very short one nothing: the hours are above it. */
+@container (max-width: 13rem) { .block i { position: absolute; clip-path: inset(50%); } }
+@container (max-width: 5.75rem) { .block.free span { position: absolute; clip-path: inset(50%); } }
+@container (max-width: 3.25rem) { .block span { position: absolute; clip-path: inset(50%); } }
+.block.free { color: var(--ink); background: var(--free-band); border-bottom-color: var(--free-edge); }
+.block.focus { color: var(--on-focus); background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--on-focus) 18%, transparent) 6px 8px) var(--focus); border-bottom-color: var(--focus-edge); }
+.block.focus span { background: var(--focus); }
+.block.busy { color: #fff; background: var(--busy); border-bottom-color: var(--busy-edge); }
+.block.away { color: var(--soft); background: var(--away); border-bottom-color: var(--edge); }
+.block.past { color: var(--soft); background: transparent; }
+.block.past span { background: none; }
+.off { display: block; padding: .4375rem .625rem; color: var(--soft); font-size: .8125rem; }
+.now { position: absolute; z-index: 1; top: -.75rem; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }
+.now::before { content: ""; position: absolute; top: 0; left: -6px; border: 7px solid transparent; border-top-color: var(--ink); border-bottom: 0; }
+.dayhead { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; font-family: var(--site); }
+.desk .dayhead { align-items: center; }
+.dayhead > span { color: var(--soft); font-size: .8125rem; }
+.week { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .25rem .75rem; align-items: center; margin-top: .5rem; }
+.week .track { height: 2.25rem; }
+.week .name { font: 400 .9375rem/1.3 var(--site); font-variant-numeric: lining-nums; white-space: nowrap; }
+.week > .meta { max-width: 7.5rem; line-height: 1.25; }
+
+/* ---------- the foot: the theme, and light or dark ---------- */
+
+/* On a page shorter than the window the foot still stands at the bottom of it. */
+/* The foot stands still at the bottom of the window while the page scrolls behind it. It is one
+   line high at every width, so the page can leave exactly that much room at its end. */
+:root { --bar: 2.5rem; --foot: var(--bar); }
+html { scroll-padding-bottom: calc(var(--foot) + .5rem); }
+#page { min-height: 100vh; padding-bottom: var(--foot); }
+.foot { position: fixed; z-index: 3; inset: auto 0 0; display: flex; align-items: center; justify-content: flex-end; gap: 1.25rem; height: var(--bar); padding-inline: max(2rem, calc((100% - 84rem) / 2)); background: var(--public); border-top: 1px solid var(--line); }
+.desk-face .foot { background: var(--desk); }
+.public-face .foot { padding-inline: max(2rem, calc((100% - 73rem) / 2)); }
+@media (max-width: 40rem) { .foot, .public-face .foot { gap: .75rem; padding-inline: 1rem; } }
+.foot .choice span { min-height: 1.5rem; padding: 0 .625rem; font-size: .8125rem; }
+.foot .scheme { --thin: 1px; flex: none; }   /* equally wide in every theme, or it would move when one is chosen */
+.icon { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Each theme is offered in its own typeface, colours and corners, with its green for "free". */
+.foot .looks { position: relative; display: flex; gap: .375rem; min-width: 0; margin: -.375rem; padding: .375rem; overflow-x: auto; scrollbar-width: none; }
+.foot .looks label { flex: none; margin: 0; white-space: nowrap; }
+.foot .looks span { grid-auto-flow: column; gap: .375rem; color: var(--ink); background: var(--public); border-radius: var(--round); }
+.foot .looks span::before { content: ""; width: .625rem; height: .625rem; background: var(--free); border-radius: 50%; }
+/* Where the names have no room, two letters show the typeface, and the name is the tooltip. */
+@media (max-width: 74rem) {
+  .foot .looks span { min-width: 2rem; padding: 0 .375rem; font-size: 0; }
+  .foot .looks span::before { content: "Aa" / ""; width: auto; height: auto; font-size: .875rem; background: none; border-radius: 0; }
+}
+
+/* ---------- the public page ---------- */
+
+.wrap { max-width: 77rem; margin: 0 auto; padding-inline: 2rem; }
+.sign > .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 28.5rem); gap: 2rem 3rem; padding-block: 1.75rem 2rem; min-height: 26rem; }
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; min-height: 2.75rem; margin-bottom: 1.25rem; font-family: var(--site); }
+.sign h1 { font-family: var(--site); font-weight: 400; }
+.word { display: flex; align-items: center; gap: .16em; margin-left: -.04em; font-size: calc(var(--word) * min(clamp(4.25rem, 2.4rem + 7vw, 8rem), 20.5cqi)); overflow-wrap: normal; font-weight: 700; line-height: .9; }
+.word .mark { font-size: .56em; }
+/* The longest word, "Focusing", is just under 4.9 times as wide as high: with this it always fits. */
+.sign > .wrap > :first-child { container-type: inline-size; }
+.until { display: block; margin-top: .5rem; font-size: clamp(1.75rem, 1.3rem + 1.95vw, 3rem); font-weight: 300; line-height: 1.17; }
+.say { margin-top: .25rem; max-width: 34rem; color: var(--fg2); }
+h1 + .say { margin-top: 1.125rem; }
+.place { color: var(--fg); font-weight: 600; }
+.source { margin-top: 1.125rem; color: var(--fg2); font: 400 .8125rem/1.4 var(--site); }
+.plate { align-self: start; display: grid; gap: 1.25rem; padding: 1rem 1.5rem 1.5rem; color: var(--ink); background: var(--plate); border-radius: var(--card); box-shadow: var(--lift); }
+.plate h2 { min-height: 0; padding: 0; border: 0; }
+.ask, .ask .more { display: grid; gap: .75rem; }
+.ask textarea { min-height: 5.5rem; }
+.send { display: flex; gap: .75rem; }
+.tick { display: flex; gap: .625rem; align-items: flex-start; font-size: .8125rem; line-height: 1.4; cursor: pointer; }
+.ask .text { justify-self: start; min-height: 0; }
+.found:empty { display: none; }
+.found, section.mine { padding-left: .875rem; border-left: 4px solid var(--free-edge); }
+section.mine li + li { margin-top: .75rem; }
+section.mine .item { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: .9375rem; line-height: 1.4; }
+section.mine .reply { font-size: .9375rem; }
+section.mine .actions { margin-top: .375rem; }
+.reply { white-space: pre-line; }
+.answer { border-bottom: 1px solid var(--line); }
+.answer summary { font-weight: 600; }
+/* A long question shows two lines until it is opened. */
+.answer summary span { display: -webkit-inline-box; max-width: calc(100% - 1.5rem); overflow: hidden; vertical-align: top; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.answer[open] summary span { display: inline; }
+.answer[open] { padding-bottom: .625rem; }
+.found .answer { font-size: .9375rem; }
+
+main > div:empty { display: none; }
+main section { margin-top: 2rem; }
+main .day { margin-top: 1rem; }
+.talk { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-top: 1rem; }
+.talk strong { font-family: var(--site); }
+.talk.all { display: grid; }
+.talk.all p { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.talk.all strong { width: 6.5rem; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 1.5rem; align-items: start; }
+.cols .editor { grid-column: 1 / -1; }
+.cols li, .public-face #side li { padding: .625rem 0; border-bottom: 1px solid var(--line); }
+.public-face .pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 1.5rem; padding-bottom: 2.5rem; }
+.guestbar { padding: .5rem 2rem; text-align: center; font: 400 .9375rem/1.4 var(--site); color: var(--public); background: var(--ink); }
+
+/* ---------- the desk ---------- */
+
+.strip { position: sticky; top: 0; z-index: 3; padding-inline: 2rem; }
+.strip:not(.field) { color: var(--public); background: var(--ink); }
+.strip:not(.field) :focus-visible { outline-color: var(--public); }
+.stripin { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; max-width: 84rem; min-height: 4.5rem; margin: 0 auto; padding-block: .625rem; font-family: var(--site); }
+.strip:not(.field) .stripin { min-height: 3.25rem; font-size: .9375rem; }
+.strip h1 { display: flex; align-items: center; gap: .625rem; min-height: 2.25rem; font: 300 1.75rem/1.15 var(--site); }
+.strip h1 strong { font-weight: 700; }
+.strip h1 .mark { font-size: 1.5rem; }
+.strip button { border-color: currentColor; }
+.strip button:active, .strip button[aria-pressed="true"], .strip button.solid { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.strip .left { color: var(--fg2); }
+.stale .strip button[aria-pressed="true"], .stale .strip button.solid { color: var(--public); }
+.where { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.where label { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; }
+.where input:not([type="checkbox"]) { width: 6.5rem; min-height: 1.75rem; --pad: 0rem; --low: var(--low-site, .065); --nudge: -.6px; padding-inline: .625rem; font-size: .875rem; text-align: center; }
+@supports (field-sizing: content) { .where input:not([type="checkbox"]) { field-sizing: content; width: auto; min-width: 2.75rem; max-width: 14rem; } }
+.began { display: flex; align-items: center; gap: .5rem; font-variant-numeric: lining-nums tabular-nums; }
+.began input[data-key="startat"] { width: 4rem; font-variant-numeric: inherit; }
+.strip nav { display: flex; align-items: center; gap: 1rem; font-weight: 600; font-size: .9375rem; }
+.strip nav a { padding: .375rem 0; text-decoration: none; border-bottom: 3px solid transparent; }
+.strip nav a:is(:hover, [aria-current]) { border-bottom-color: currentColor; }
+/* The eye is nothing but an eye, as easy to hit as a button. A line marks it as it does the pages. */
+.strip .eye { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-block: 3px solid transparent; }
+.strip .eye:is(:hover, [aria-current]) { border-bottom-color: currentColor; }
+.strip .eye svg { width: 1.5rem; height: 1.5rem; stroke-width: 1.75; }
+.strip nav:has(+ .square) { margin-inline-end: -.25rem; }
+.strip .square { width: 2.25rem; min-height: 2.25rem; padding: 0; border-color: currentColor; }
+
+.desk { max-width: 88rem; margin: 0 auto; padding: 1rem 2rem; }
+/* The box is the second row of the header: one line at rest. In use it unfolds over the page, so
+   nothing below it moves. It is grey like all that is private, on every colour of the sign. */
+.field.strip .stripin { min-height: 3.5rem; padding-bottom: .375rem; }
+/* The header must have the same height whatever is in it: a blocking question adds a button, and
+   the lists below would move by a row, away from under the pointer. So where it could get tight
+   it says less, and in narrower windows the pages always have a line of their own. */
+.innarrow { display: none; }
+@media (max-width: 88rem) { .innarrow { display: inline; } .inwide, .strip .left { display: none; } }
+@media (max-width: 72rem) { .field.strip .stripin { row-gap: .25rem; } .field.strip .stripin > .grow { flex-basis: 100%; height: 0; } }
+.command { position: relative; max-width: 84rem; height: 2.875rem; margin: 0 auto; color: var(--ink); }
+.command input { height: 2.25rem; min-height: 0; border-radius: min(var(--round), .875rem); --pad: 0rem; --nudge: .7px; padding-inline: .75rem; font-size: 1rem; text-overflow: ellipsis; background: var(--field); border: var(--thin) solid var(--fg); }
+.command .preview { display: none; }
+.command.unfolded { z-index: 4; }
+.command.unfolded input { border-end-start-radius: 0; border-end-end-radius: 0; border-bottom-color: var(--line); }
+.command.unfolded .preview { position: absolute; inset-inline: 0; top: 2.25rem; display: flex; margin-top: calc(-1 * var(--thin)); padding: .375rem .75rem .5rem; background: var(--desk); border: var(--thin) solid var(--fg); border-top: 0; border-radius: 0 0 min(var(--round), .875rem) min(var(--round), .875rem); box-shadow: 0 6px 16px rgb(0 0 0 / .22); }
+.strip.field .command input:focus-visible { outline: 3px solid var(--ring); outline-offset: -1px; }
+.preview { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; min-height: 1.875rem; padding-top: .3125rem; font-size: .875rem; }
+.preview.open .tag { background: var(--plate); }
+.preview.bad { color: var(--late); }
+.hints { padding: .25rem 0; }
+.hints li { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; padding: .25rem .75rem; margin-top: .25rem; border-left: 4px solid var(--focus); }
+.desk .day { margin-top: .5rem; }
+.desk .track { height: 2.75rem; }
+.desk .block { border-left-color: var(--desk); }
+.desk .pair { display: grid; grid-template-columns: minmax(0, 17fr) minmax(0, 12fr); gap: 0 1.5rem; }
+.desk section { margin-top: 1.25rem; }
+.desk h2 .meta { margin-left: auto; }
+.desk h2 .grow { flex-basis: 0; }
+
+.row { --under: var(--desk); position: relative; display: flex; align-items: center; gap: .75rem; min-height: 2.5rem; padding: .1875rem 0; border-bottom: 1px solid var(--line); }
+.row:hover { border-bottom-color: var(--ink); }
+.row .box { display: grid; place-items: center; align-self: stretch; width: 2.25rem; margin: -.1875rem -.5625rem; cursor: pointer; }
+.row form { display: flex; }
+.row input:not([type="checkbox"]) { min-height: 2rem; }
+.row select { width: auto; --pad: 0rem; padding-inline: .25rem; font-size: .8125rem; }
+.row > .meta { white-space: nowrap; }
+/* A category is round and in a quiet colour of its own, so that it is not taken for the square
+   tag "Public" or for one of the four states. The name is always written out. */
+.pill, .command button.pill { display: inline-block; flex: none; min-height: 0; margin-left: .5rem; padding: 0 .5rem; font: 600 .75rem/1.5 var(--site); color: var(--ink); background: color-mix(in srgb, var(--hue) 16%, transparent); border: 1px solid color-mix(in srgb, var(--hue) 60%, transparent); border-radius: 1rem; white-space: nowrap; vertical-align: .0625rem; }
+.command button.pill, summary .pill { margin-left: 0; }
+.command button.pill { padding-block: .125rem; }
+.topic .pill { vertical-align: .25rem; }
+.today h2 .title { min-width: 3.5rem; }
+/* Assignments: one bar each, and one line for all of them, the even share. All bars are equally
+   long, so that their ends can be compared with it. */
+.assign { container-type: inline-size; }
+:is(.assign, .calendars) > details > summary { padding: 0; list-style: none; }
+:is(.assign, .calendars) > details > summary::-webkit-details-marker { display: none; }
+/* The sign that it opens stands behind the words, so the heading begins where the others do. */
+.assign > details > summary .meta::after { content: ""; display: inline-block; width: .4375rem; height: .4375rem; margin: 0 .25rem .1875rem .625rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.assign > details[open] > summary .meta::after { transform: translateY(.25rem) rotate(-135deg); }
+:is(.assign, .calendars) > details > summary:hover :is(.title, .meta) { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+:is(.assign, .calendars) h2 .meta { flex: 1 1 12rem; margin-left: 0; font-size: .9375rem; }
+.calendars h2 .meta { flex: none; }
+/* Calendars: the sign stands before the heading. Its box is square, so nothing moves when it turns. */
+.calendars > details > summary h2::before { content: ""; flex: none; box-sizing: border-box; width: .625rem; height: .625rem; border: solid; border-width: 0 2px 2px 0; transform: translateX(-.125rem) rotate(-45deg); }
+.calendars > details[open] > summary h2::before { transform: translateY(-.125rem) rotate(45deg); }
+.calendars > details > :not(summary) { margin-left: 1.375rem; }   /* below the word, not below the sign */
+.say { max-width: none; min-height: 2.75rem; font-size: .875rem; line-height: 1.375rem; text-wrap: wrap; }
+.desk-face .say button { min-height: 1.375rem; vertical-align: baseline; }
+.loads { display: grid; grid-template-columns: fit-content(11rem) minmax(4rem, 1fr) repeat(3, auto); }
+.load { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: .875rem; align-items: center; height: 2.125rem; }
+.load .name { font-weight: 600; font-size: .875rem; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.load .num { position: relative; text-align: right; font: .875rem/1.2 var(--site); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.load.head { height: auto; min-height: 1.5rem; align-items: end; color: var(--soft); font-size: .8125rem; }
+.load.head .num { font: .8125rem/1.2 var(--site); }
+.load.head .keys { grid-column: span 2; display: flex; flex-wrap: wrap; gap: 0 .875rem; }
+.load .keys span { display: inline-flex; align-items: center; gap: .375rem; white-space: nowrap; }
+.load .keys b { width: 1rem; height: .5rem; }
+.load .keys i { height: .875rem; border-left: 2px solid var(--ink); }
+.load .bar { position: relative; display: flex; align-items: center; gap: 2px; align-self: stretch; }
+.load .bar b { flex: 1 1 0; height: .875rem; min-width: 2px; }
+.load b.used { background: var(--hue); }
+.load b.plan { background: color-mix(in srgb, var(--hue) 32%, transparent); }
+.load b.lapse { border: 1px dashed var(--edge); }
+.load .bar i { position: absolute; inset-block: 0; width: 2px; margin-left: -1px; background: var(--ink); box-shadow: 0 0 0 1px var(--desk); }
+/* In a narrow column the bar goes below the name. */
+/* The four signs are explained on one line. Beside the bars there is no room for it, so it stands above. */
+@container (max-width: 46rem) {
+  .load.head .keys { grid-column: 1 / -1; column-gap: .75rem; } .load.head .num:not(.goal) { grid-column: 3; }
+}
+@container (max-width: 34rem) {
+  .loads { grid-template-columns: minmax(0, 1fr) repeat(3, auto); }
+  .load, .load.head { height: auto; padding-block: .125rem; }
+  .load .bar { grid-row: 2; grid-column: 1 / -1; height: 1.25rem; }
+  .load.head .num:not(.goal) { grid-column: 2; }
+}
+@container (max-width: 27rem) {
+  .load.head .keys { column-gap: .5rem; font-size: .75rem; } .load .keys span { gap: .25rem; } .load .keys b { width: .75rem; }
+  .loads { display: block; }
+  .load { display: flex; flex-wrap: wrap; gap: .125rem .75rem; padding-block: .25rem; }
+  .load .name { flex: 1 1 calc(100% - 6rem); order: 1; } .load button { order: 2; } .load .bar { flex: 1 0 100%; order: 3; } .load .num { order: 4; }
+  .load:not(.head) .num::before { content: "used "; } .load:not(.head) .goal::before { content: "week "; } .load .goal:empty, .load.head .num { display: none; }
+}
+/* The section Assignments in Plan. Its title stands above the line, beside Save and Cancel
+   if its form is open, so that the tabs are at the same place in both. */
+.months { display: flex; flex-direction: column; }
+/* As high as the window below the header, so that it can always be brought to the top of it. */
+.desk .months { margin-top: 2.25rem; min-height: calc(100vh - var(--header, 4.5rem) - var(--foot)); scroll-margin-top: -3.5rem; }
+.months > .weeks { flex: none; }
+.months .commit { min-height: 3.25rem; }
+.months:not(.editor) .commit { position: static; }
+.commit h2 { flex: 1 0 auto; min-height: 0; padding: 0; border: 0; }
+.commit h2 + p { flex: 0 1 auto; }
+.monthline { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem 1rem; margin-block: .75rem .375rem; }
+.monthline button { min-width: 2.75rem; }
+.monthline .month { font-size: 1.125rem; }
+.months .say { font-size: .9375rem; }
+.weeks { overflow-x: auto; }
+.byweek { width: 100%; margin-block: .25rem .5rem; border-collapse: collapse; font: .9375rem/1.3 var(--site); font-variant-numeric: tabular-nums; }
+.byweek th { font-weight: 400; }
+.byweek thead th { color: var(--soft); font-size: .8125rem; vertical-align: bottom; }
+.byweek :is(th, td) { padding: .1875rem .625rem; text-align: right; white-space: nowrap; }
+.byweek tbody :is(th, td) { height: 2.375rem; border-top: 1px solid var(--line); }
+/* Names break between words only. If there is no room, the table is moved sideways. */
+.byweek th[scope="row"] { min-width: 8rem; padding-left: 0; text-align: left; white-space: normal; overflow-wrap: break-word; font-weight: 600; }
+.byweek .rest th { font-weight: 400; }
+.byweek td > span { display: inline-flex; align-items: center; gap: .375rem; }
+.byweek td .meta { min-width: 2.75rem; text-align: left; }
+.byweek .thisweek { background: color-mix(in srgb, var(--edge) 10%, transparent); }
+.byweek :is(.open, .over) { color: var(--late); font-weight: 600; }
+.byweek .total { font-weight: 600; }
+.byweek .total.foreseen { color: var(--soft); font-weight: 400; }
+/* The page's own figures have to be told from the owner's at a glance. */
+.byweek ::placeholder { color: color-mix(in srgb, var(--soft) 68%, var(--field)); }
+.byweek tr:has(.extra) :is(th, td) { color: var(--soft); }
+.byweek input:not([type="checkbox"]) { --wide: max(2.25rem, calc(var(--chars, 4) * 1ch + .875rem + 2 * var(--thin))); width: var(--wide); min-height: 2rem; --pad: 0rem; --low: var(--low-site, .065); padding-inline: .4375rem; font: inherit; text-align: right; scroll-margin-block: 9rem; }
+@supports (field-sizing: content) { .byweek input:not([type="checkbox"]) { field-sizing: content; width: auto; min-width: var(--wide); max-width: 7rem; } }
+@media (pointer: coarse) { .byweek input:not([type="checkbox"]) { min-width: max(2.75rem, var(--wide)); min-height: 2.75rem; } }
+.byweek:not(.bare) .sum { padding-right: calc(.4375rem + var(--thin)); }
+.byweek.names { width: auto; }
+.byweek.names :is(th, td):last-child { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+
+/* The tab Tasks: a bar for each assignment again, but of its hours and the tasks in it. */
+:is(.broken, .keys) b.used { background: var(--hue); }
+:is(.broken, .keys) b.plan { background: color-mix(in srgb, var(--hue) 42%, transparent); }
+:is(.broken, .keys) b.lapse { border: 1px dashed var(--edge); }
+p.keys { display: flex; flex-wrap: wrap; gap: 0 .875rem; margin-block: .25rem; color: var(--soft); font-size: .8125rem; }
+p.keys span { display: inline-flex; align-items: center; gap: .375rem; }
+p.keys b { width: 1rem; height: .5rem; }
+.broken > details { border-top: 1px solid var(--edge); }
+.broken > details:last-child { border-bottom: 1px solid var(--edge); }
+.broken summary { display: grid; grid-template-columns: 1rem 12rem 12rem minmax(0, 1fr); gap: .125rem 1rem; align-items: center; min-height: 2.75rem; padding: .25rem 0; font-size: .9375rem; }
+.broken summary::before { content: ""; width: .5rem; height: .5rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.broken details[open] > summary::before { transform: rotate(45deg) translate(-2px, -2px); }
+.broken .bar { display: flex; gap: 2px; }
+.broken .bar b { flex: 1 1 0; min-width: 2px; height: .875rem; }
+.broken details > :is(ul, form, p) { margin-left: 2rem; }
+.broken details > p { padding-block: .375rem; }
+.addline { padding-block: .5rem .75rem; }
+.addline input { min-height: 2.25rem; scroll-margin-block: 9rem; }
+.addline p { min-height: 1.375rem; padding-top: .25rem; font-size: .8125rem; }
+.addline p button { margin-left: .5rem; }
+.orphan { padding-block: .5rem; font-size: .875rem; }
+@media (max-width: 66rem) { .broken summary { grid-template-columns: 1rem 10rem minmax(0, 1fr); } .broken summary .meta { grid-column: 2 / -1; } }
+@media (max-width: 40rem) { .broken summary { grid-template-columns: 1rem minmax(0, 1fr); } .broken summary :is(.bar, .meta) { grid-column: 2; } .broken details > :is(ul, form, p) { margin-left: 1rem; } }
+.assignform .edit label:nth-child(2) { flex: 0 1 8rem; }
+.assignform .edit label:nth-child(3) { flex: 2 1 12rem; }
+@media (forced-colors: active) { .load b, .load i, .broken b, .keys b { forced-color-adjust: none; } :is(.load, .broken, .keys) b.used { background: CanvasText; } :is(.load, .broken, .keys) b.plan { background: GrayText; } :is(.load, .broken, .keys) b.lapse { border-color: CanvasText; } .load .bar i { background: Highlight; } }
+.booked { margin: .125rem 0 .5rem; padding-left: .75rem; font-size: .875rem; border-left: 4px solid var(--late); }
+.group { border-bottom: 1px solid var(--line); }
+.group summary { font-size: .9375rem; }
+.planline { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; }
+.planline progress { width: 6rem; height: .5rem; overflow: hidden; appearance: none; border: 0; border-radius: min(var(--card), .25rem); background: var(--line); }
+.planline progress::-webkit-progress-bar { background: var(--line); }
+.planline progress::-webkit-progress-value { background: var(--act); }
+.planline progress::-moz-progress-bar { background: var(--act); }
+.running .planline { margin-bottom: .5rem; }
+.verdict { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; min-height: 2.25rem; margin-top: .625rem; }
+.verdict > :first-child { flex: none; width: 8.75rem; }
+.verdict label { max-width: 100%; display: flex; align-items: center; gap: .5rem; white-space: nowrap; }
+.verdict input:not([type="checkbox"]) { width: calc(9.625rem + var(--arrows)); max-width: 100%; min-height: 2.25rem; --pad: 0rem; }
+.running h2 .meta { margin-left: 0; }
+.running h2 button { margin-left: auto; }
+.row .taskform { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem .75rem; padding: .5rem 0; }
+.taskform label { font: 400 .8125rem/1.6 var(--site); color: var(--soft); }
+.taskform .wide, .taskform > p, .taskform > .actions { grid-column: 1 / -1; }
+.taskform input { font: .9375rem/1.4 var(--text); }
+.taskform label:has([data-key$=":text"]) { grid-column: span 3; }
+@media (max-width: 84rem) { .row .taskform { grid-template-columns: repeat(2, minmax(0, 1fr)); } .taskform label:has([data-key$=":text"], [data-key$=":cat"]) { grid-column: 1 / -1; } }
+.row.done p { color: var(--soft); text-decoration: line-through; }
+/* White on the desk means that colleagues see it. The word says so too. */
+.row.promise { --under: var(--plate); margin-inline: -.75rem; padding-inline: .75rem; background: var(--plate); border-radius: min(var(--card), .5rem); }
+.row .tools, .row .extra { display: flex; gap: .375rem; align-items: center; }
+/* Start is on every row. The buttons that come with the pointer or the cursor lie over the end
+   of the text beside it. The text keeps its width and the row its height, so nothing moves,
+   least of all the button aimed at. */
+@media (hover: hover) and (min-width: 40.01rem) {
+  .row .tools { position: relative; align-self: stretch; }
+  .row .extra { display: none; position: absolute; inset-block: 0; right: 100%; width: max-content; padding-inline: .75rem .375rem; background: var(--under); }
+  /* With the cursor on the tick box they are there for the Tab key, but do not cover the text.
+     They show under the pointer, or once the cursor is on one of them. Rows without a tick box
+     have them ready all the time, or the Tab key would pass them by. */
+  .row:is(:hover, :focus-within) .extra, .row:not(:has(.box)) .extra { display: flex; }
+  .row:not(:hover) .extra:not(:has(:focus-visible), :is(:has(:open))) { opacity: 0; pointer-events: none; }
+  .row .extra select { width: 7rem; }
+  /* In a narrow window they would cover too much of the text. Time done can be entered with Edit as well. */
+  @media (max-width: 75rem) { .row .extra [data-key$=":more"] { display: none; } }
+}
+/* On a touch screen and in a narrow window they are always there, on lines of their own. */
+@media (hover: none), (max-width: 40rem) { .row, .row .tools { flex-wrap: wrap; } .row .extra { display: contents; } }
+/* The marks of the long game leave a title less than a word of room: then they go below it. */
+.row:has(.marks) { flex-wrap: wrap; }
+.row:has(.marks) > .grow { flex: 1 1 12rem; }
+.running { padding: 0 .75rem .75rem; margin-inline: -.75rem; border-left: 4px solid var(--focus); }
+.running h2 { border-top-color: transparent; font-size: .9375rem; }
+.running.over { border-left-color: var(--edge); }
+.topic { margin-bottom: .5rem; font: 600 1.5rem/1.25 var(--text); }
+.quiet { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.question { padding: 0 1.25rem 1rem; background: var(--plate); border-radius: var(--card); box-shadow: var(--lift); }
+.question h2 { margin-inline: -1.25rem; padding-inline: 1.25rem; border-top: var(--cardrule); }
+.question.closed { background: transparent; box-shadow: inset 0 0 0 1px var(--edge); }
+.asked { margin: .25rem 0; max-height: 14rem; overflow: auto; font-size: 1.0625rem; line-height: 1.5; white-space: pre-line; }
+.question > .plan, .question form .actions { scroll-margin-bottom: 10rem; }   /* above a notice */
+.question form { display: grid; gap: .625rem; margin: .625rem 0; }
+.plan { padding-top: .625rem; border-top: 1px solid var(--line); }
+.marks { display: flex; gap: 2px; }
+.marks span { width: .5rem; height: 1rem; background: var(--line); }
+.marks .on { background: var(--ink); }
+.marks .skip { background: transparent; }
+
+/* ---------- the schedule ---------- */
+
+/* Each calendar has a colour of its own, apart from those of the four states. */
+.hue-0 { --hue: light-dark(#1257b8, #8cbbff); } .hue-1 { --hue: light-dark(#6b3fa0, #c3a2ee); } .hue-2 { --hue: light-dark(#a8327f, #f095cf); }
+.hue-3 { --hue: light-dark(#0b7285, #6fd0e2); } .hue-4 { --hue: light-dark(#8a4b14, #e5a873); } .hue-5 { --hue: light-dark(#4a5a66, #aebfcc); } .hue-own { --hue: var(--ink); }
+.schedule .dates { margin-left: .375rem; font-weight: 400; }
+/* The week buttons stand in the middle of the line. The sides have the same width whatever is in
+   them, and in a narrower window the title has a line of its own: so the buttons never move. */
+.schedule h2 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-content: start; }
+.schedule .title { white-space: nowrap; }
+.schedule h2 > .tag { justify-self: end; }
+@media (max-width: 66rem) { .schedule .title { grid-column: 1 / -1; } .schedule h2 .joined { grid-column: 2; } }
+@media (max-width: 40rem) { .schedule h2 > .tag { grid-column: 1 / -1; justify-self: center; } }
+
+/* Weeks differ in height, and so do the views of Plan and the themes. Without this a scroll bar would
+   come and go, and move the whole page sideways under the pointer. */
+html { overflow-y: scroll; }
+.sweek { display: grid; grid-template-columns: 3rem repeat(7, minmax(0, 1fr)); grid-template-rows: auto auto; margin-top: .5rem; }
+.sday { display: grid; grid-row: span 2; grid-template: subgrid / minmax(0, 1fr); border-left: 1px solid var(--line); }
+.desk .sday { margin-top: 0; }
+.shead .whole { white-space: nowrap; }
+.shead { padding: 0 .375rem .375rem; border-bottom: 1px solid var(--edge); }
+.sday.gone .shead { color: var(--soft); }
+/* Days without work are marked like the working hours are, but over the whole day: a holiday in
+   plain grey, leave in violet with stripes, a free day in a faint grey. The name stands at the
+   top, where no appointment can cover it. The stripes stay below it, so it is easy to read. */
+.sday.holiday, .sday.holiday .shead, .sday.holiday .meta { color: var(--ink); }
+.sday.holiday { background: var(--holiday); }
+.sday.leave { background: var(--leave); }
+.sday.free { background: var(--freeday); }
+.sday.leave .scol { background: repeating-linear-gradient(45deg, transparent 0 9px, color-mix(in srgb, var(--violet) 30%, transparent) 9px 11px), repeating-linear-gradient(to bottom, transparent 0 calc(3rem - 1px), var(--line) calc(3rem - 1px) 3rem); }
+.scol { position: relative; height: calc(var(--hours) * 3rem); background: repeating-linear-gradient(to bottom, transparent 0 calc(3rem - 1px), var(--line) calc(3rem - 1px) 3rem); }
+.axis { border: 0; }
+.axis .scol { display: grid; grid-auto-rows: 3rem; background: none; color: var(--soft); font: 400 .8125rem/1 var(--site); }
+.swork { position: absolute; inset-inline: 0; top: calc(var(--from) * 3rem); height: calc(var(--long) * 3rem); background: color-mix(in srgb, var(--free-band) 55%, transparent); }
+
+.sevent { overflow: hidden; padding: .125rem .375rem; font-size: .8125rem; line-height: 1.3; color: var(--ink); background: var(--plate); border: 1px solid var(--hue); border-left-width: 4px; border-radius: min(var(--card), .375rem); }
+.sevent.free, .sevent.maybe { border-style: dashed; border-left-style: solid; }
+.sevent.free { color: var(--soft); }
+/* The way to the office and back: planned by the page, and no appointment. */
+.sevent.way { color: var(--ink); background: color-mix(in srgb, var(--edge) 14%, var(--desk)); border-style: dashed; border-left-style: solid; border-color: var(--edge); }
+.sevent.way a { font-weight: 600; text-underline-offset: .15em; }
+/* The lunch break is planned time as well, but warm, so that it is not taken for a commute. */
+.sevent.lunch { color: var(--ink); background: color-mix(in srgb, var(--focus) 24%, var(--desk)); border-style: dashed; border-left-style: solid; border-color: var(--focus-edge); }
+/* Planned work, in the colour of its category. While it is being planned it is only an outline; once it
+   is over it asks, and what was not worked on steps back. */
+.sevent.job { color: var(--ink); background: color-mix(in srgb, var(--hue) 9%, var(--desk)); border-style: dashed; border-left-style: solid; }
+.sevent.job .took { display: block; }
+.sevent.job.asks { border-style: solid; }
+.sevent.job.asks .took { font-weight: 600; text-decoration: underline; text-underline-offset: .15em; }
+@media (min-width: 58.01rem) { .desk-face .scol .sevent .grip { min-height: calc(var(--long) * 3rem - 3px); } }
+.sevent.job.not { color: var(--soft); background: transparent; }
+.sevent.job.not strong { font-weight: 400; text-decoration: line-through; }
+.sevent.job.draft { background: var(--field); border: 2px solid var(--act); }
+.scol .sevent.ghost { z-index: 2; pointer-events: none; }
+.scol.open { cursor: cell; }
+.scol.open .sevent { cursor: auto; }
+/* The button that plans work stands at the end of the line with the day. */
+.shead { position: relative; }
+.shead:has(.plan) h3 { padding-right: 1.75rem; }
+.desk-face .shead .plan { position: absolute; top: 0; right: .25rem; width: 1.5rem; min-height: 1.5rem; padding: 0; font-size: 1rem; line-height: 1; color: var(--soft); border-color: transparent; box-shadow: none; }
+.desk-face .shead .plan:is(:hover, :focus-visible) { color: var(--ink); border-color: currentColor; }
+/* What can be moved is a button as large as the entry, with six dots at its end. */
+.sevent.moves { padding: 0; }
+.sevent.whole.moves { position: relative; }
+.desk-face .sevent .grip { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: start; width: 100%; height: 100%; min-height: 0; padding: .125rem 1rem .125rem .375rem; overflow: hidden; font: inherit; color: inherit; text-align: left; white-space: inherit; text-overflow: ellipsis; background: none; border: 0; border-radius: inherit; box-shadow: none; cursor: grab; }
+.desk-face .sevent.short .grip { padding-block: 0; align-content: center; }
+.sevent .grip > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.sevent:not(.short) .grip > span { align-self: start; }   /* a long name is cut at its end, and not the time */
+.sevent .grip::after { content: ""; position: absolute; top: .3125rem; right: .3125rem; width: .375rem; height: .625rem; background: radial-gradient(circle at .09375rem .09375rem, currentColor .0625rem, transparent .078125rem) 0 0 / .1875rem .1875rem; opacity: .55; }
+.sevent .grip:focus-visible { outline-offset: -2px; }
+.sevent.moves:hover .grip::after, .sevent .grip:focus-visible::after { opacity: 1; }
+@media (min-width: 58.01rem) { .sevent .grip { touch-action: none; } }
+@media (max-width: 58rem) { .scol .sevent.moves { position: relative; top: 0; left: 0; } .desk-face .sevent .grip { cursor: pointer; } }
+@media (max-width: 58rem) and (pointer: coarse) { .desk-face .sevent .grip { min-height: 2.75rem; align-content: center; } }
+@media (forced-colors: active) { .sevent .grip::after { forced-color-adjust: none; background-image: radial-gradient(circle at .09375rem .09375rem, CanvasText .0625rem, transparent .078125rem); opacity: 1; } .sevent .edge::after { forced-color-adjust: none; background: CanvasText; opacity: 1; } .sday.target { outline: 2px solid Highlight; outline-offset: -2px; } }
+/* A click anywhere on an entry opens its card: the button for that lies under what is written, and
+   only a link stands above it. */
+.sevent.whole { position: relative; }
+.desk-face .sevent .more { position: absolute; inset: 0; width: 100%; min-height: 0; padding: 0; background: none; border: 0; border-radius: inherit; box-shadow: none; }
+.sevent .more:focus-visible { outline-offset: -2px; }
+.sevent .said { position: relative; pointer-events: none; }
+.sevent .said a { position: relative; z-index: 2; pointer-events: auto; }
+.sevent .took { display: block; }
+.sevent.short .took { display: inline; }
+/* A comment stands below the entry, or behind it if that is low. */
+.sevent .remark { display: block; margin-top: .125rem; font-size: .75rem; font-weight: 400; white-space: normal; }
+.sevent.short .remark, .sevent.whole .remark { display: inline; margin: 0 0 0 .25rem; white-space: inherit; }
+.sevent .remark .icon { width: .75rem; height: .75rem; vertical-align: -.0625rem; }
+/* The outer end of a commute: a line to take hold of. */
+.edge { position: absolute; z-index: 3; inset-inline: 0; height: .5rem; cursor: ns-resize; touch-action: none; }
+.sevent.short .edge { height: .3125rem; }
+.edge.to { top: 0; }
+.edge.back { top: calc(var(--long) * 3rem - 3px - .5rem); }   /* where the time ends, also if the entry grows under the pointer */
+.sevent.short .edge.back { top: calc(var(--long) * 3rem - 3px - .3125rem); }
+.edge::after { content: ""; position: absolute; right: .375rem; width: 1rem; height: .125rem; background: currentColor; border-radius: 1px; opacity: .45; }
+.edge.to::after { top: .1875rem; }
+.edge.back::after { bottom: .1875rem; }
+.sevent.short .edge.to::after { top: .0625rem; }
+.sevent.short .edge.back::after { bottom: .0625rem; }
+.sevent:hover .edge::after { opacity: 1; }
+.scol .sevent.moving:hover { height: calc(var(--long) * 3rem - 1px); }
+@media (pointer: coarse) { .opt { min-height: 2.75rem; align-items: center; } .desk-face .shead .plan { width: 2.75rem; min-height: 2.75rem; } .shead:has(.plan) { min-height: 2.75rem; } .shead:has(.plan) h3 { padding-right: 3rem; } }
+@media (max-width: 58rem) { .scol.open { cursor: auto; } .edge { display: none; } .scol .sevent:not(.moves) { position: relative; top: 0; left: 0; } }
+@media (max-width: 58rem) and (pointer: coarse) { .sevent:not(.moves) { min-height: 2.75rem; align-content: center; } }
+.desk-face .placeline { display: block; min-height: 0; padding: 0; font: 400 .8125rem/1.4 var(--site); color: var(--soft); text-align: left; border: 0; box-shadow: none; }
+.desk-face .placeline:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.card { position: fixed; inset: auto; width: 20rem; max-width: calc(100vw - 1rem); max-height: calc(100vh - 1rem); margin: 0; padding: .875rem 1rem 1rem; overflow: auto; color: var(--ink); background: var(--plate); border: 1px solid var(--edge); border-radius: var(--card); box-shadow: 0 .125rem .375rem rgb(0 0 0 / .16), 0 .75rem 2rem rgb(0 0 0 / .24); font-size: .9375rem; }
+.card:focus { outline: none; }
+.card h2 { margin: 0; padding: 0; border: 0; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.card .edit { padding: .5rem 0 .25rem; border: 0; }
+.card .edit input { min-height: 2.25rem; }
+.card .comment { display: block; margin-top: .5rem; font: 400 .8125rem/1.6 var(--site); color: var(--soft); }
+.card textarea { font: .9375rem/1.4 var(--text); }
+.card .late:empty { display: none; }
+.card .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .75rem; }
+.card .choose { margin-top: .625rem; }
+.card .choose > input { min-height: 2.25rem; }
+.choices { max-height: min(21rem, 48vh); margin: .375rem -.375rem 0; overflow-y: auto; }
+.choices p { padding: .25rem .375rem 0; }
+.opt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .75rem; padding: .3125rem .375rem; border-radius: min(var(--card), .375rem); cursor: pointer; }
+.opt .meta { margin-left: auto; }
+.opt .pill { margin: 0 .5rem 0 0; }
+.opt[aria-selected="true"] { background: color-mix(in srgb, var(--act) 14%, transparent); box-shadow: inset 0 0 0 1px var(--act); }
+.planned .btime { min-width: 5.5rem; font-variant-numeric: lining-nums tabular-nums; }
+.row.asks { flex-wrap: wrap; }
+.row.asks .grow { flex: 1 1 11rem; }
+.row.asks .tools { margin-left: auto; }
+.row.asks .tools button { min-height: 2rem; }
+.card .actions .button { margin-left: auto; }
+@media (max-width: 40rem) { .card { inset: auto 0 0; width: 100%; max-width: none; max-height: 85vh; border-width: 1px 0 0; border-end-start-radius: 0; border-end-end-radius: 0; } }
+.sevent.moving { z-index: 3; box-shadow: 0 .25rem 1rem rgb(0 0 0 / .3); }
+.scol .sevent.moving { left: 0; width: calc(100% - 2px); }
+.sevent.moving .grip { cursor: grabbing; }
+.sday.target { box-shadow: inset 0 0 0 2px var(--act); }
+.sevent .stime { font-family: var(--site); }
+.sevent.whole { margin-top: .25rem; white-space: nowrap; text-overflow: ellipsis; }
+.scol .sevent { position: absolute; top: calc(var(--from) * 3rem); height: calc(var(--long) * 3rem - 1px); left: calc(var(--column) * 100% / var(--columns)); width: calc(100% / var(--columns) - 2px); }
+/* In a low entry the text stands in the middle, whether it can be moved or not. */
+.sevent.short { padding-block: 0; align-content: center; white-space: nowrap; text-overflow: ellipsis; }
+.scol .sevent:hover { z-index: 1; height: auto; min-height: calc(var(--long) * 3rem - 1px); }
+/* A low entry opens under the pointer like the others: its first row stays where it is, and what did not
+   fit there, such as a comment, comes below. */
+@media (min-width: 58.01rem) {
+  .scol .sevent.short:not(.moving):hover { --row: calc((var(--long) * 3rem - 3px - 1.3em) / 2); align-content: start; white-space: normal; }
+  .scol .sevent.short:not(.moving, .moves):hover, .desk-face .scol .sevent.short:not(.moving):hover .grip { padding-top: max(0px, var(--row)); align-content: start; }
+  .scol .sevent.short:not(.moving):hover .remark { display: block; margin: .125rem 0; white-space: normal; }
+}
+@media (max-width: 58rem) { .scol .sevent.short { white-space: normal; } }
+.sline { position: absolute; inset-inline: 0; top: calc(var(--from) * 3rem); height: 2px; background: light-dark(var(--hot), var(--late)); }
+.snone { display: none; }
+.crow { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+.crow .tick { align-items: center; }
+.cname { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; margin-bottom: .125rem; }
+.feed summary button { margin-inline: .625rem .375rem; vertical-align: middle; }
+.crow select { width: auto; max-width: 100%; min-height: 2.25rem; font-size: .875rem; }
+.follow { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem .75rem; padding: .5rem 0; }
+.follow label { flex: 1 1 24rem; }
+.follow p { flex-basis: 100%; }
+.swatch { flex: none; width: .75rem; height: 1.75rem; background: var(--hue); }
+.calendars details details p { max-width: 46rem; padding-bottom: .375rem; }
+.coming { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; padding-top: .5rem; }
+.coming .sevent { max-width: 22rem; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ---------- editing in place ---------- */
+
+.daysoff { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem 3rem; align-items: start; margin-top: 1.25rem; }
+.daysoff .tick { padding: .25rem 0; font-size: .9375rem; }
+.feed + .feed { border-top: 1px solid var(--line); }
+.feed summary { font-size: .9375rem; }
+.feed ul { padding-bottom: .5rem; }
+.feed .since { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .625rem; padding-bottom: .625rem; font-size: .9375rem; }
+.feed .since input { width: auto; }
+.editor { display: flex; flex-direction: column; margin-top: .25rem; }
+/* Save and Cancel stand above the line of the form and stay below the header while it is
+   scrolled, together with the line. */
+.commit { order: -1; position: sticky; z-index: 2; top: var(--header, 4.5rem); display: flex; align-items: center; justify-content: flex-end; gap: .5rem; padding-block: .25rem; background: var(--under); border-bottom: var(--rule); --under: var(--public); box-shadow: -1px 0 var(--under), 1px 0 var(--under); }   /* the shadow covers what would shine through at half a pixel */
+.desk .commit { --under: var(--desk); }
+.commit p { flex: 1; min-width: 0; }
+.editor > h2 { border-top: 0; }
+.views { margin: .75rem 0 .375rem; }
+.views button { padding-inline: 1.125rem; font-size: 1rem; }
+@media (max-width: 40rem) { .views button { flex: 1 1 0; min-width: 0; padding-inline: .25rem; font-size: .875rem; } }
+.edit { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: end; padding: .625rem 0; border-bottom: 1px solid var(--line); }
+.edit label { flex: 1 1 9rem; font: 400 .8125rem/1.6 var(--site); color: var(--soft); }
+.edit label.wide { flex: 3 1 12rem; }
+.pair > div:has(.editor) { grid-column: 1 / -1; }
+html:has(.strip) { scroll-padding-top: calc(var(--header, 4.5rem) + 1rem); }
+html:has(.commit) { scroll-padding-top: calc(var(--header, 4.5rem) + 4rem); }
+.edit input, .edit select { font: 1rem/1.4 var(--text); }
+/* Text fields are as wide as their text, and never wider than the page. In a list the longest text
+   of a column counts for all its lines, so that the columns stay straight. On a phone they keep the
+   whole width, which is easier to hit; so do the tables of Plan and what stands in a card. */
+@media (min-width: 48rem) {
+  @supports (field-sizing: content) and (grid-template-columns: subgrid) {
+    .edit, .taskform { justify-content: start; }
+    :is(.edit, .taskform) input:not([type="date"], [type="checkbox"], [type="radio"]) { field-sizing: content; }
+    .edit label, .edit label.wide, .assignform .edit label:nth-child(n) { flex: 0 1 auto; min-width: min(7rem, 100%); max-width: 100%; }
+    .edit label.wide { min-width: min(14rem, 100%); }
+    .card .edit label:has(.arrows) { width: calc(4.5rem + var(--arrows)); }
+    .rows { display: grid; grid-template-columns: repeat(var(--columns), auto); column-gap: .75rem; justify-content: start; }
+    .rows .edit { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+    .rows .edit > button { justify-self: start; }
+  }
+}
+.hoursform { display: grid; grid-template-columns: auto calc(5.25rem + var(--arrows)) minmax(0, 6fr) auto 6rem minmax(7.25rem, 5fr) minmax(0, 5fr); gap: .375rem .75rem; align-items: center; margin: .5rem 0 .25rem; }
+.planweeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: 1rem 3rem; align-items: start; margin: .75rem 0; }
+.planform { display: grid; grid-template-columns: 5.5rem minmax(0, 9fr) minmax(0, 11fr) minmax(0, 6fr) minmax(0, 6fr); gap: .375rem .5rem; align-items: center; }
+.planform .name { font-family: var(--site); white-space: nowrap; }
+.wholerow { grid-column: 2 / -1; }
+.planform .dayoff { grid-column: 2 / -1; padding-block: .75rem; }
+/* What stands in an empty field of Plan and of past days is only a hint, and must not be taken for
+   what was entered. */
+.desk .editor ::placeholder { color: color-mix(in srgb, var(--soft) 68%, var(--field)); }
+/* Days that are over have the lunch break as well. In a narrow window what the header says about them
+   has a line of its own. */
+@media (max-width: 52rem) { .strip .about { order: 1; flex-basis: 100%; } }
+.pastform .planweeks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 40rem), 1fr)); }
+.pastform .planform { grid-template-columns: 5.5rem minmax(0, 9fr) minmax(0, 7fr) minmax(0, 6fr) minmax(0, 6fr) minmax(0, 8fr); }
+.firstday { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .75rem; margin-top: 1.25rem; }
+.firstday label { display: flex; align-items: center; gap: .75rem; font: 600 1rem/1.4 var(--site); }
+.firstday input { width: auto; font: 1rem/1.4 var(--text); }
+.commute { margin-top: 1.5rem; }
+.commute legend { display: flex; align-items: center; gap: .5rem; font: 600 1rem/1.4 var(--site); }
+.commute .edit { padding-block: .375rem .5rem; border-bottom: 0; }
+.travel { flex: none; font: 400 .8125rem/1.6 var(--site); color: var(--soft); }
+.travel .choice label { flex: none; }
+.travel .choice span { min-width: 2.75rem; min-height: 2rem; color: var(--ink); }
+.travel .choice input:checked + span { color: var(--on-act); }
+.travel .icon { width: 1.25rem; height: 1.25rem; stroke-width: 1.75; }
+@media (pointer: coarse) { .travel .choice span { min-height: 2.75rem; } }
+
+/* What does not apply to a day looks the same everywhere: the long "Not working", and the fields
+   that belong to the office alone. */
+:is(.planform, .hoursform) :is(.wholerow, input:disabled) { color: var(--soft); background: color-mix(in srgb, var(--edge) 10%, transparent); border-color: color-mix(in srgb, var(--edge) 40%, transparent); opacity: 1; }
+/* Many fields below each other, to be read as a table. For a mouse 2rem is the usual height of a
+   control in Windows, and two weeks can be seen at once. A finger needs the 2.75rem it has elsewhere. */
+@media (pointer: fine) {
+  .planform, .hoursform { row-gap: .25rem; }
+  .desk :is(.planform, .hoursform, .firstday, .commute, .daysoff .edit, .daysoff .since, .assignform .edit) :is(input:not([type="checkbox"]), select, button) { min-height: 2rem; --pad: 0rem; }
+  .desk :is(.planform, .hoursform) input { --nudge: -.7px; }
+  .desk :is(.planform, .hoursform) select { --nudge: 0px; }
+  .planform .dayoff { padding-block: .4375rem; }
+}
+.editor .actions { margin-top: 1rem; }
+
+/* ---------- the notice at the bottom right, and the help ---------- */
+
+/* It leaves the foot with the themes free. */
+#notice { position: fixed; z-index: 5; right: 1.25rem; bottom: calc(var(--foot) + .625rem); display: flex; align-items: center; justify-content: flex-end; gap: .5rem 1rem; max-height: calc(100vh - var(--foot) - 1.5rem); width: max-content; max-width: min(26rem, 100% - 2.5rem); padding: .625rem 1rem; overflow: hidden auto; color: var(--ink); background: var(--plate); border: 1px solid var(--edge); border-radius: var(--card); box-shadow: 0 .125rem .375rem rgb(0 0 0 / .16), 0 .75rem 2rem rgb(0 0 0 / .24); font-size: .9375rem; }
+#notice.bad { color: #fff; background: var(--hot); border-color: transparent; }
+#notice > span { flex: 1 1 auto; }
+/* Two buttons go below the text, or they would leave it no room. With one it stays low. */
+#notice:has(button + button:not(.shut)) { flex-wrap: wrap; }
+#notice:has(button + button:not(.shut)) button:not(.shut) { flex: 0 1 auto; }
+#notice button { flex: none; max-width: 100%; min-height: 2rem; white-space: normal; border-color: currentColor; }
+#notice .shut { flex: none; width: 2rem; margin-inline: -.5rem; padding: 0; font-size: 1.25rem; border-color: transparent; }
+#notice .shut::before { content: "\00d7"; }
+#notice :focus-visible { outline-color: currentColor; }
+#notice.timed::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--act); transform-origin: left; animation: shrink 8s linear forwards; }
+@keyframes shrink { to { transform: scaleX(0); } }
+#help { inset: 4.5rem 1.5rem auto auto; width: min(26rem, calc(100vw - 2rem)); max-height: calc(100vh - 6rem); overflow: auto; padding: 1rem 1.25rem 1.25rem; color: var(--ink); background: var(--plate); border: var(--thin) solid var(--ink); border-radius: var(--card); font-size: .9375rem; }
+#help h2 { border: 0; }
+#help button { width: 100%; min-height: 1.875rem; justify-content: flex-start; padding: 0; font: .9375rem/1.4 var(--text); font-variant-numeric: lining-nums; border-color: transparent; }
+#help dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+#help dt { font: 600 .9375rem/1.45 var(--site); font-variant-numeric: lining-nums; }
+
+/* ---------- narrow windows and phones ---------- */
+
+/* In a low window, or one that is zoomed in a lot, the header scrolls away with the page. */
+@media (max-height: 34rem) { .strip { position: static; } .commit { top: 0; } }
+@media (max-height: 22rem) { :root { --foot: 0px; } .foot { position: static; } }
+
+@media (max-width: 58rem) {
+  .sign > .wrap, .public-face .pair, .desk .pair { grid-template-columns: minmax(0, 1fr); }
+  .sign > .wrap { gap: 1.25rem; min-height: 0; padding-block: 1rem 1.25rem; }
+  .who { margin-bottom: .5rem; }
+  .strip { position: static; }
+  .commit { top: 0; }
+}
+@media (max-width: 50rem), (pointer: coarse) and (max-width: 64rem) {
+  .hoursform { grid-template-columns: 4fr 5fr; }
+  .hoursform :is(select, [name^="busy"]) { grid-column: 1 / -1; }
+  .hoursform > .meta { display: none; }
+  .hoursform > span { grid-column: 1 / -1; font-weight: 600; }
+}
+@media (max-width: 26rem) { .hoursform :is(.stepped, [name^="free"]) { grid-column: 1 / -1; } }
+/* Where seven columns do not fit, the days stand under each other as lists. */
+@media (max-width: 58rem) {
+  .sweek { display: block; }
+  .sday.axis, .swork, .sline { display: none; }
+  .crow .grow { flex-basis: 80%; }
+  .sday { display: block; padding: .75rem 0; border: 0; border-bottom: 1px solid var(--line); }
+  .shead { padding: 0; border: 0; }
+  .scol, .sday.leave .scol { height: auto; background: none; }
+  .scol .sevent { position: static; width: auto; height: auto; margin-top: .25rem; }
+  .snone { display: block; }
+}
+@media (max-width: 40rem) {
+  .wrap, .desk, .strip { padding-inline: 1rem; }
+  .plate { padding: .75rem 1rem 1rem; }
+  /* On a phone the form is one line until it is touched, so the day stays in view. */
+  .ask:not(.open) .more { display: none; }
+  .ask:not(.open) textarea { min-height: 2.75rem; height: 2.75rem; overflow: hidden; white-space: nowrap; resize: none; }
+  .strip .stripin { column-gap: .5rem; }
+
+  .strip h1 { font-size: 1.25rem; }
+  .strip h1 .mark { font-size: 1rem; }
+
+  .planform { grid-template-columns: 1fr 1fr; }
+
+  .planform > .meta:not(.dayoff) { display: none; }
+  .planform .name { grid-column: 1 / -1; margin-top: .5rem; font-weight: 600; }
+
+  .planform .dayoff, .wholerow { grid-column: 1 / -1; }
+  .row { flex-wrap: wrap; }
+  .row .grow { flex-basis: 60%; }
+  .taskform label:has([type="date"], .arrows) { grid-column: 1 / -1; }
+  /* What is wrong stands below the dates and the buttons. */
+  .pastform .commit { flex-wrap: wrap; }
+  .pastform .commit h2 { flex: 1 1 0; min-width: 0; }
+  .pastform .commit p:not(:empty) { order: 1; flex: 1 0 100%; }
+}
+/* The table of past days has one column more than the others, so it is folded earlier. */
+@media (max-width: 46rem) {
+  .pastform .planform { grid-template-columns: 1fr 1fr; }
+  .pastform .planform :is(.name, .dayoff, .wholerow, [name^="lunch"]) { grid-column: 1 / -1; }
+  .pastform .planform > .meta:not(.dayoff) { display: none; }
+  .pastform .planform .name { margin-top: .5rem; font-weight: 600; }
+}
+@media (pointer: coarse) { :root { --bar: 3.5rem; } .strip .eye { width: 2.75rem; height: 2.75rem; } .foot .choice span { min-width: 2.75rem; } button, .strip h1, .desk-face button, .row button, .row select, button.small, .foot .choice span { min-height: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+/* On paper there is nothing to choose, and with a Windows contrast theme no light or dark. */
+@media print { .foot, #notice { display: none; } #page { padding-bottom: 0; } }
+/* There a chosen button would look like the others, because the background is what tells them apart. */
+@media (forced-colors: active) { button[aria-pressed="true"], .choice input:checked + span { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; outline-color: CanvasText !important; } }
+@media (forced-colors: active) { #notice.bad { border-width: 4px; } #notice.timed::after { forced-color-adjust: none; background: CanvasText; } .foot .scheme { display: none; } .foot .looks input:checked + span { outline: 3px solid Highlight; } }
+@media (forced-colors: active) { .mark { forced-color-adjust: none; background: CanvasText; } .block { border: 1px solid CanvasText; } }

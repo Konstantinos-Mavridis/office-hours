@@ -1,0 +1,3 @@
+# Keep every file byte for byte as it was tested: the .bat files need Windows line endings,
+# the others are left as they are.
+* -text

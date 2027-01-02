@@ -1,0 +1,42 @@
+# Everything typed into the site, with its backups and calendars. Never publish this.
+/data*/
+
+# What the site stores is JSON. Wherever a copy of it may lie, only these two places have invented data.
+*.json
+*.json.*
+*.json~
+*.jsonl
+!/site/src/first-run.json
+!/site/tests/sample-data/**
+
+# Calendar files, exports and old copies that may lie around in this folder. They can hold personal data too.
+*.ics
+*.ical
+*.ifb
+*.vcs
+*.vcf
+*.eml
+*.msg
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.ods
+*.tar
+*.tgz
+*.gz
+*.xz
+*.zip
+*.7z
+*.rar
+*.bak
+*.log
+
+# Settings of editors and tools on one computer
+.claude/
+.idea/
+.vs/
+.vscode/
+Thumbs.db
+desktop.ini
