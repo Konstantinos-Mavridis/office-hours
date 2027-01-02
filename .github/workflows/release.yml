@@ -17,7 +17,7 @@ env:
 jobs:
   # At once, and not after a quarter of an hour: without its notes nothing can be published.
   notes:
-    name: The notes are there
+    name: The notes and the version are right
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -29,6 +29,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           if [ ! -s "docs/releases/$TAG.md" ]; then echo "::error::docs/releases/$TAG.md is missing, so $TAG cannot be published."; exit 1; fi
+          if ! grep -qF "const VERSION = '${TAG#v}';" site/src/desk.js; then echo "::error::site/src/desk.js does not say that this is version ${TAG#v}, so $TAG cannot be published."; exit 1; fi
   checks:
     needs: notes
     uses: ./.github/workflows/checks.yml

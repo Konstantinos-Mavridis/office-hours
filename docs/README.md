@@ -25,7 +25,8 @@ It needs Windows 10 or 11, with the PowerShell 5.1 that is part of it, and a bro
 3. Double-click `start.bat` in the main folder.
 4. Your desk opens at http://localhost:8080. Open the public page (the eye at the top) and
    press **Edit** beside a section to replace the examples, or **Remove them** on the desk.
-   Under **About me** put your name, and your time zone if it is not Europe/Athens.
+   Under **About me** put your name. Your time zone is there already, as your browser says it: have a
+   look at it once, because a browser that hides such things can name a wrong one.
 
 Settings (port, sharing, data folder) are at the top of `start.bat`.
 
@@ -76,6 +77,7 @@ works when typed with the Greek keyboard layout on.
 browser counts, and that is also what colleagues see. A change shows on the open page within half a
 minute. To have another order than Windows, add `set "SITE_DATES=d/M/yyyy"`, or `M/d/yyyy`, to the
 settings in `start.bat`.
+In Firefox the fields for a date go by the language of Firefox instead.
 
 What you type is read in the same order, so `1/4` is 1 April or January 4. With a month in letters
 both orders are understood, also with a weekday or a year, as in `by 15 jan` and `by Fri, Jan 15, 2027`.
@@ -597,17 +599,20 @@ whatever fails.
 - **Your data is safe**: the checks start their own server on an unused port, with the invented
   data in `site\tests\sample-data`, in a temporary folder that is removed afterwards. Your site can
   keep running meanwhile.
+- **In Firefox as well**, if it is installed: `run-tests.bat -Topic "Hours and schedule in Firefox"` and
+  `run-tests.bat -Topic "Desk and themes in Firefox"` run nearly all of it there.
 - **On a work computer, ask first**: the page is checked in a hidden Edge window with an empty
   profile of its own, steered over a debugging port. Security tools may flag that.
   `run-tests.bat -NoBrowser` leaves that part out and checks only the server.
-- **Not covered**: desktop alerts, Outlook itself, calendar files other than the invented ones, a real second computer, and the looks.
+- **Not covered**: Safari, desktop alerts, Outlook itself, calendar files other than the invented ones, a real second computer, and the looks.
 
 On GitHub the same checks run by themselves for every branch but `main`, by topic, each topic on a
 Windows computer of its own; see `.github/workflows/checks.yml` and the **Actions** tab. So push a change
 to a branch of its own, and bring it into `main` once they have passed. In a private repository that
 uses up minutes of your GitHub plan.
 
-**A release**: write its notes in `docs/releases`, such as `v1.2.md`, and push the tag `v1.2`. GitHub then
+**A release**: write its notes in `docs/releases`, such as `v1.2.md`, set `VERSION` in `site/src/desk.js` to
+`1.2` (the **?** window on the desk shows it), and push the tag `v1.2`. GitHub then
 runs all checks and, besides, a large random test of the hours: 252,000 made-up weeks in which entries are
 scheduled, answered, changed, moved and undone, and 9,000 months that are planned ahead and lived through, with
 rules that have to hold after every step. There are eight kinds of them, such as ordinary days, entries that

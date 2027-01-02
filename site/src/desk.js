@@ -1217,9 +1217,11 @@ function noteOf(date) {
 }
 const bare = ({ from, to, kind, label }) => ({ from, to, kind, ...(label && { label }) });
 function keepDays() {
-  const notes = notesDue();
-  if (notes) edit({ private: d => addNotes(d, notes) });
-  else if (!fixing && !state.private.opened && !lastNoted(state.private.was)) edit({ private: begins });
+  const notes = notesDue(), first = !fixing && !state.private.opened && !lastNoted(state.private.was), own = notes ? d => addNotes(d, notes) : first && begins;
+  // The very first start: the time zone is that of the computer. From then on it is the owner's, wherever the desk is opened.
+  // It is saved together with the note, because another window may begin at the same moment.
+  const zone = !fixing && !state.profile.me.timezone && (d => { d.me.timezone = d.me.timezone || zoneHere(); });
+  if (own || zone) edit({ ...(own && { private: own }), ...(zone && { profile: zone }) });
 }
 // With the very first note, or without one on a day that has none, the day of the first start is kept.
 const begins = d => { if (!d.opened && !lastNoted(d.was)) d.opened = ownerNow().date; };
@@ -2102,7 +2104,7 @@ function renderStrip() {
     o && el('div', { class: 'joined' }, left > 0 && button('+15', extend, { key: 'more', title: '15 minutes more' }), button(o.kind === 'focus' ? 'End' : [el('span', { class: 'roomy' }, 'Back to schedule'), el('span', { class: 'brief' }, 'Back')], endStatus, { key: 'end', title: o.kind === 'focus' ? null : 'Back to schedule', 'aria-label': o.kind === 'focus' ? null : 'Back to schedule' })),
     queue().active.some(q => q.urgency === 'now') && button([el('span', { class: 'inwide' }, 'Someone is blocked'), el('span', { class: 'innarrow' }, 'Blocked')], () => { if (face !== 'desk') { location.hash = '#'; render(); } skipped.length = 0; wanted = ''; render('question'); document.querySelector('.question textarea')?.focus(); }, { class: 'solid', key: 'blocked', 'aria-label': 'Someone is blocked' }),
     el('span', { class: 'grow' }), nav,
-    button('?', () => document.getElementById('help').togglePopover(), { key: 'help', class: 'square', title: 'Commands and keys' }));
+    button('?', undefined, { popovertarget: 'help', key: 'help', class: 'square', title: 'Commands and keys' }));   // so that a second click closes it
 }
 
 // Where the owner works today, for the line above the day: the place, and in the office the
@@ -3630,6 +3632,8 @@ function onKey(event) {
   else if (event.code === 'KeyD') { event.preventDefault(); if (face === 'plan') turnTo('desk'); else openEditor('days'); }
 }
 
+// Shown in the window with the keys. A release is only made if its tag names the same, see .github/workflows/release.yml.
+const VERSION = '0.9.2';
 const KEYS = { '/': 'Command box', F: 'Focus on something', Q: 'Answer the question', P: 'Desk or public page', D: 'Plan', S: 'Desk or schedule', 'Up, Down': 'Along the list', Space: 'Tick', Enter: 'Start the task for 50 minutes', F2: 'Edit the task: start, deadline, effort', Delete: 'Remove the task', 'Ctrl+Enter': 'Post an answer, or keep a promise to yourself', 'Ctrl+Z': 'Undo, for 8 seconds' };
 
 // How high the header is, for what stays in view right below it. It grows when it wraps.
@@ -3652,7 +3656,7 @@ function makeDesk() {
   // The examples are written when it opens: only then it is known in which order dates are written.
   const examples = el('ul'), write = () => examples.replaceChildren(...Object.keys(VERBS).map(exampleOf).map((example, i) =>
     el('li', {}, button(example, () => { document.getElementById('help').hidePopover(); if (face === 'public') { location.hash = '#'; render(); } command.begin(example); }, { autofocus: i === 0 }))));
-  document.body.append(el('div', { id: 'help', popover: 'auto', onbeforetoggle: event => { if (event.newState === 'open') write(); } }, el('h2', {}, 'What you can type'), examples,
+  document.body.append(el('div', { id: 'help', popover: 'auto', onbeforetoggle: event => { if (event.newState === 'open') write(); } }, el('div', { class: 'helphead' }, el('h2', {}, 'What you can type'), el('p', { class: 'meta version' }, `Version ${VERSION}`)), examples,
     el('h2', {}, 'Keys'), el('dl', {}, Object.entries(KEYS).map(([key, what]) => [el('dt', {}, key), el('dd', {}, what)]))));
   return {
     editing: '',

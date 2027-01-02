@@ -45,12 +45,16 @@ $parts = @(
     @('A colleague', 'page-checks.ps1', 'colleague', 'Public page and past days'),
     @('Who may see and do what', 'server-checks.ps1', '', 'Server and several windows'),
     @('The order of dates', 'page-checks.ps1', 'dates', 'Forms, mouse and keyboard'),
-    @('The command box', 'page-checks.ps1', 'commands', 'Desk and tasks')
+    @('The command box', 'page-checks.ps1', 'commands', 'Desk and tasks'),
+    @('Hours entered ahead, in Firefox', 'firefox-checks.ps1', 'ahead', 'Hours and schedule in Firefox'),
+    @('Real mouse and keyboard, in Firefox', 'firefox-checks.ps1', 'hands', 'Desk and themes in Firefox')
 )
+# The same in Firefox, except for the parts that are steered in Edge alone. Here it runs only if it is asked for.
+$parts += @($parts | Where-Object { $_[1] -eq 'page-checks.ps1' -and $_[2] -notin 'forms', 'tasks', 'past', 'past2', 'hands', 'ahead' } | ForEach-Object { , @("$($_[0]), in Firefox", 'firefox-checks.ps1', $_[2], $(if ($_[3] -in 'Hours and By week', 'Schedule and scheduled work') { 'Hours and schedule in Firefox' } else { 'Desk and themes in Firefox' })) })
 $kinds = @('Ordinary days', 'Evenings with many answers', 'Entries that share time', 'Focus times beside entries', 'Hours typed again and again', 'Moved and changed afterwards', 'Working hours changed later', 'Months planned ahead')
 
 $parts_ = $parts
-if ($NoBrowser) { $parts = @($parts | Where-Object { $_[1] -ne 'page-checks.ps1' }) }
+if ($NoBrowser) { $parts = @($parts | Where-Object { $_[1] -notin 'page-checks.ps1', 'firefox-checks.ps1' }) }
 $topics = @($parts | ForEach-Object { $_[3] } | Select-Object -Unique)
 if ($Random -gt 0) {
     $topics = $kinds
@@ -73,7 +77,7 @@ if ($Topic -and -not $NoBrowser -and (Test-Path "$Root\.github\workflows")) {
 if ($Topic) {
     if ($topics -cnotcontains $Topic) { Remove-Temp; throw "There is no topic '$Topic'. There are: $($topics -join '; ')." }
     $parts = @($parts | Where-Object { $_[3] -ceq $Topic })
-}
+} else { $parts = @($parts | Where-Object { $_[3] -cnotlike '* in Firefox' }) }
 
 # Ends a part that hangs, together with the server and browser it started.
 function Stop-Tree([int]$Id) {
@@ -133,4 +137,5 @@ Write-Host $sum
 Write-Note 'notice' $(if ($Topic) { $Topic } else { 'All checks' }) $sum   # never as an error: GitHub keeps only ten of those
 if ($Topic) { Write-Host "Only this topic was checked here: $Topic." }
 if ($NoBrowser) { Write-Host 'The page itself was NOT checked (-NoBrowser).' }
+elseif (-not $Topic -and $Random -eq 0) { Write-Host "The page was checked in Edge. In Firefox: run-tests.bat -Topic `"Hours and schedule in Firefox`", and `"Desk and themes in Firefox`"" }
 exit [int]($bad -gt 0)

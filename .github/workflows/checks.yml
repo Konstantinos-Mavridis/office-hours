@@ -35,6 +35,8 @@ jobs:
           - Themes in all widths
           - Public page and past days
           - Server and several windows
+          - Hours and schedule in Firefox
+          - Desk and themes in Firefox
     steps:
       - uses: actions/checkout@v7
         with:

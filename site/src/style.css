@@ -663,6 +663,12 @@ html { overflow-y: scroll; }
 .sday.leave { background: var(--leave); }
 .sday.free { background: var(--freeday); }
 .sday.leave .scol { background: repeating-linear-gradient(45deg, transparent 0 9px, color-mix(in srgb, var(--violet) 30%, transparent) 9px 11px), repeating-linear-gradient(to bottom, transparent 0 calc(3rem - 1px), var(--line) calc(3rem - 1px) 3rem); }
+/* Firefox draws such stripes wrongly over a large area, and mostly fills it. As a small tile it draws the same ones right. */
+@supports (-moz-appearance: none) {
+  [data-look="console"] { --ground: linear-gradient(color-mix(in srgb, var(--line) 20%, transparent) 50%, transparent 50%) 0 0 / 100% 3rem; }
+  .sday.leave .scol { --stripe: color-mix(in srgb, var(--violet) 30%, transparent); background: linear-gradient(45deg, var(--stripe) 0 4.4%, transparent 4.4% 45.6%, var(--stripe) 45.6% 54.4%, transparent 54.4% 95.6%, var(--stripe) 95.6%) 0 0 / 16px 16px, repeating-linear-gradient(to bottom, transparent 0 calc(3rem - 1px), var(--line) calc(3rem - 1px) 3rem); }
+  .block.focus { --stripe: color-mix(in srgb, var(--on-focus) 18%, transparent); background: linear-gradient(135deg, var(--stripe) 0 6.25%, transparent 6.25% 43.75%, var(--stripe) 43.75% 56.25%, transparent 56.25% 93.75%, var(--stripe) 93.75%) 0 0 / 11px 11px var(--focus); }
+}
 .scol { position: relative; height: calc(var(--hours) * 3rem); background: repeating-linear-gradient(to bottom, transparent 0 calc(3rem - 1px), var(--line) calc(3rem - 1px) 3rem); }
 .axis { border: 0; }
 .axis .scol { display: grid; grid-auto-rows: 3rem; background: none; color: var(--soft); font: 400 .8125rem/1 var(--site); }
@@ -897,6 +903,7 @@ html:has(.commit) { scroll-padding-top: calc(var(--header, 4.5rem) + 4rem); }
 #help h2 { border: 0; }
 #help button { width: 100%; min-height: 1.875rem; justify-content: flex-start; padding: 0; font: .9375rem/1.4 var(--text); font-variant-numeric: lining-nums; border-color: transparent; }
 #help dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; }
+.helphead { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 #help dt { font: 600 .9375rem/1.45 var(--site); font-variant-numeric: lining-nums; }
 
 /* ---------- narrow windows and phones ---------- */

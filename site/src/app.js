@@ -166,7 +166,11 @@ function makeFoot() {
 
 // A moment (milliseconds since 1970) as the date and time on the owner's clock.
 const clocks = {};
-const ownZone = () => state.profile.me.timezone || 'Europe/Athens';
+// Until the owner's desk was opened once the page does not know it, see keepDays, and goes by this computer.
+const isZone = name => { try { return !!new Intl.DateTimeFormat('en', { timeZone: name }); } catch { return false; } };
+const zoneHere = () => { const name = Intl.DateTimeFormat().resolvedOptions().timeZone; return name && isZone(name) ? name : 'UTC'; }, ownZone = () => state.profile.me.timezone || zoneHere();
+// Browsers have different names for the same zone, such as Asia/Calcutta and Asia/Kolkata: what counts is the clock, now and in half a year.
+const otherClock = zone => [0, 183].some(days => { const [a, b] = [zone, zoneHere()].map(z => zoned(Date.now() + days * 864e5, z)); return a.date !== b.date || a.time !== b.time; });
 function zoned(ms, zone = ownZone()) {
   clocks[zone] = clocks[zone] || new Intl.DateTimeFormat('en-GB', {
     timeZone: zone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
@@ -458,13 +462,12 @@ function dayToShow() {
 function renderDay() {
 
   const now = ownerNow(), date = dayToShow(), name = dayName(date, now.date), place = placeOn(date);
-  const zone = state.profile.me.timezone || 'Europe/Athens';
-  const elsewhere = Intl.DateTimeFormat().resolvedOptions().timeZone !== zone;
+  const zone = ownZone(), elsewhere = otherClock(zone);
   // On the desk the owner chooses the place of today right here, so it need not be said twice.
   const where = face === 'desk' && date === now.date && desk.where();
   return el('section', { class: 'day', 'aria-label': 'The day' },
     el('div', { class: 'dayhead' }, el('strong', {}, capital(name)),
-      el('span', {}, [name !== shortDay(date) && shortDay(date), where ? '' : place === 'home' ? 'working from home' : place === 'office' ? `in the office${deskOn(date) ? `, desk ${deskOn(date)}` : ''}` : '', elsewhere && `times in ${zone.replace('_', ' ')}`].filter(Boolean).join(', ')),
+      el('span', {}, [name !== shortDay(date) && shortDay(date), where ? '' : place === 'home' ? 'working from home' : place === 'office' ? `in the office${deskOn(date) ? `, desk ${deskOn(date)}` : ''}` : '', elsewhere && `times in ${zone.replaceAll('_', ' ')}`].filter(Boolean).join(', ')),
       where),
     track(date), hours(), face === 'desk' && desk.coming(date));
 }
@@ -670,8 +673,10 @@ function calendarFile(ask) {
 
 let moreTimes = false;
 function renderTalk() {
+
   const now = ownerNow(), link = state.profile.me.bookingUrl || '';
   if (/^(https?:|mailto:)/i.test(link)) return el('p', { class: 'talk' }, el('strong', {}, 'Need to talk?'), el('a', { class: 'button', href: link, rel: 'noreferrer' }, 'Book a time'));
+  if (!state.profile.me.timezone && !desk) return null;   // the owner was never here, so nobody knows on whose clock these times would be
   const days = openings(15, moreTimes ? 5 : 3, moreTimes ? 6 : 2);
   if (!days.length) return null;
   const at = (date, time, text) => button(text, () => form.begin('', { date, time }), { key: `t${date}${time}` });

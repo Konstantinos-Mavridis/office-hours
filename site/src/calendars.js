@@ -649,12 +649,15 @@ function gripOf(key, label, how, ...children) {
     event.preventDefault(); event.stopPropagation();
     const all = how.step ? [] : how.places(), to = how.step ? how.step(timer ? place : how.at, event.key) : all[all.indexOf(timer ? place : how.at) + step];
     if (!to) return says('It cannot go further.');
+    if (!timer) requestAnimationFrame(gone);
     clearTimeout(timer);
     timer = setTimeout(drop, 1200);   // several steps are one change, and one Undo
     preview(to); says(how.say(to));
   });
   // Not at once: the browser is still moving the focus, or the page is being drawn anew.
   node.addEventListener('blur', () => { if (timer) setTimeout(() => { if (timer) drop(); }); });
+  // Firefox does not say that something lost the keyboard because it was taken out of the page.
+  const gone = () => { if (!timer) return; if (node.isConnected) requestAnimationFrame(gone); else drop(); };
   return node;
 }
 
